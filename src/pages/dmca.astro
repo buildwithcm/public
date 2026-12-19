@@ -1,0 +1,73 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = `DMCA — ${SITE.name}`;
+const description = `DMCA copyright notice and takedown procedure for ${SITE.name}.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="legal"
+>
+  <main class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+    <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <p class="font-mono text-xs font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+        Last updated: {SITE.policyLastUpdated}
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-4xl dark:text-slate-50">
+        DMCA Copyright Policy
+      </h1>
+
+      <div class="prose-notes mt-6 max-w-2xl">
+        <p>
+          <strong>{SITE.name}</strong> respects the intellectual property rights
+          of authors, publishers, educators, and creators. If you believe that
+          any material published on this website infringes your copyright, please
+          send us a takedown notice with the details below.
+        </p>
+
+        <h2>Information to include in your notice</h2>
+        <ol>
+          <li>
+            Your full name, role (copyright owner or authorized agent), and
+            contact email address.
+          </li>
+          <li>
+            A clear description of the copyrighted work you claim has been
+            infringed.
+          </li>
+          <li>
+            The exact URL(s) on {SITE.name} where the material appears.
+          </li>
+          <li>
+            A statement that you have a good-faith belief that the use of the
+            material is not authorized by the copyright owner, its agent, or the
+            law.
+          </li>
+          <li>
+            A statement that the information in your notice is accurate and that
+            you are the copyright owner or authorized to act on the owner&apos;s
+            behalf.
+          </li>
+          <li>Your electronic or physical signature (typed full name is fine).</li>
+        </ol>
+
+        <h2>Where to send DMCA notices</h2>
+        <p>
+          Send notices to{' '}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with
+          the subject line <strong>&ldquo;DMCA Notice&rdquo;</strong>. Valid
+          requests are reviewed promptly, and infringing content will be removed
+          or updated once verified.
+        </p>
+
+        <p>
+          For non-copyright corrections or general questions, please use our{' '}
+          <a href="/contact">Contact Us</a> page.
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

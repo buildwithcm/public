@@ -1,0 +1,102 @@
+---
+import { SITE } from '../config/site';
+
+export interface Props {
+  activeSection: 'subjects' | 'index' | 'syllabus' | 'mock-test';
+}
+
+const { activeSection } = Astro.props;
+
+const navItems = [
+  { label: 'Subjects', href: '/', key: 'subjects' as const },
+  { label: 'Index', href: '/chapters', key: 'index' as const },
+  { label: 'Mock Test', href: '/mock-test', key: 'mock-test' as const },
+  { label: 'Syllabus', href: '/syllabus', key: 'syllabus' as const },
+];
+---
+
+<header class="border-b border-slate-200 bg-white/95 backdrop-blur-md md:sticky md:top-0 md:z-30 dark:border-slate-800 dark:bg-[#0B0F17]/95">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 md:h-16 md:gap-8">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:text-xl dark:text-slate-50"
+    >
+      {SITE.logoUrl && (
+        <img
+          src={SITE.logoUrl}
+          alt={SITE.logoAlt || SITE.name}
+          class="h-7 w-7 rounded-md object-contain"
+        />
+      )}
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav
+      aria-label="Primary navigation"
+      class="hidden items-center gap-7 text-sm font-medium md:flex"
+    >
+      {navItems.map((item) => {
+        const active = activeSection === item.key;
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600',
+              active
+                ? 'text-slate-950 underline decoration-blue-600 decoration-2 underline-offset-8 dark:text-slate-50 dark:decoration-blue-400'
+                : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle dark mode"
+      aria-pressed="false"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors active:scale-[0.98] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+    >
+      <svg
+        data-theme-icon="sun"
+        class="hidden h-4 w-4 text-amber-400 dark:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="m4.93 4.93 1.41 1.41"></path>
+        <path d="m17.66 17.66 1.41 1.41"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="m6.34 17.66-1.41 1.41"></path>
+        <path d="m19.07 4.93-1.41 1.41"></path>
+      </svg>
+      <svg
+        data-theme-icon="moon"
+        class="block h-4 w-4 text-slate-700 dark:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+      <span class="hidden dark:inline">Light</span>
+      <span class="inline dark:hidden">Dark</span>
+    </button>
+  </div>
+</header>

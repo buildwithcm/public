@@ -1,0 +1,6 @@
+{
+  "name": "Astrolabe",
+  "description": "A minimal Markdown-powered editorial blog with light and dark reading themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

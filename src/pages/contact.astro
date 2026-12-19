@@ -1,0 +1,105 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = `Contact Us — ${SITE.name}`;
+const description = `Contact ${SITE.name} for content corrections, topic suggestions, general feedback, or copyright inquiries.`;
+const emailHref = `mailto:${SITE.contactEmail}`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="legal"
+>
+  <main class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <p class="text-xs font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+        Contact {SITE.name}
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-4xl dark:text-slate-50">
+        Contact Us
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        Have a correction, suggestion, question about a chapter or mock test, or
+        a copyright concern? Email us directly—no sign-up or form required.
+      </p>
+
+      <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:rounded-xl sm:p-6 dark:border-slate-800 dark:bg-slate-950/50">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            Email Address
+          </p>
+          <a
+            id="contact-email-link"
+            href={emailHref}
+            class="mt-1 block truncate font-mono text-base font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 sm:text-lg dark:text-blue-400 dark:hover:text-blue-300"
+          >
+            {SITE.contactEmail}
+          </a>
+        </div>
+
+        <div class="mt-4 flex gap-2.5 sm:mt-0 sm:shrink-0">
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={SITE.contactEmail}
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 transition-colors active:scale-[0.98] hover:bg-slate-100 sm:flex-none sm:rounded-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
+          >
+            Copy email
+          </button>
+          <a
+            href={emailHref}
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white transition-colors active:scale-[0.98] hover:bg-blue-700 sm:flex-none sm:rounded-lg whitespace-nowrap"
+          >
+            Send email
+          </a>
+        </div>
+      </div>
+
+      <div class="prose-notes mt-8 max-w-2xl">
+        <h2>Helpful details to include</h2>
+        <ul>
+          <li>
+            <strong>Note corrections:</strong> The subject name, chapter title,
+            or page URL along with the line that needs updating.
+          </li>
+          <li>
+            <strong>Mock test feedback:</strong> The subject, question text, and
+            suggested correction or reference.
+          </li>
+          <li>
+            <strong>Copyright / DMCA notices:</strong> Please follow the
+            checklist on our <a href="/dmca">DMCA</a> page for faster review.
+          </li>
+        </ul>
+
+        <p>
+          We typically reply within 2–3 business days. Please note that{' '}
+          {SITE.name} does not provide personal medical, prescription, or
+          clinical advice.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('copy-email-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var email = btn.getAttribute('data-email') || '';
+        if (!email || !navigator.clipboard) return;
+        navigator.clipboard
+          .writeText(email)
+          .then(function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () {
+              btn.textContent = 'Copy email';
+            }, 1800);
+          })
+          .catch(function () {});
+      });
+    })();
+  </script>
+</BaseLayout>

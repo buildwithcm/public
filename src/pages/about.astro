@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { enrichPosts, groupPostsBySubject } from '../lib/notes';
+
+const posts = enrichPosts(await getCollection('posts'));
+const subjects = groupPostsBySubject(posts);
+
+const title = `About Us — ${SITE.name}`;
+const description = `Learn about ${SITE.name}, our mission to make ${SITE.program} (${SITE.curriculum}) revision clear and accessible, and how our study notes and mock tests are organized.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="legal"
+>
+  <main class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+    <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <p class="text-xs font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+        About {SITE.name}
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-4xl dark:text-slate-50">
+        Simple, structured study notes for {SITE.program}
+      </h1>
+
+      <div class="prose-notes mt-6 max-w-2xl">
+        <p>
+          <strong>{SITE.name}</strong> is an independent educational website
+          built to help pharmacy students revise the {SITE.program} ({SITE.curriculum})
+          curriculum quickly and clearly—especially on mobile phones right before
+          exams.
+        </p>
+
+        <h2>What we offer</h2>
+        <ul>
+          <li>
+            <strong>Structured chapter notes:</strong> {posts.length} concise
+            revision chapters organized across {subjects.length} core subjects
+            with comparison tables, definitions, and key values.
+          </li>
+          <li>
+            <strong>Quick mock tests:</strong> Timed 10-mark and 20-mark MCQ
+            practice quizzes (1 mark and 30 seconds per question) with instant
+            answer explanations.
+          </li>
+          <li>
+            <strong>Fast, distraction-free reading:</strong> Clean typography,
+            light and dark reading themes, instant search, and zero account
+            requirements.
+          </li>
+        </ul>
+
+        <h2>Editorial approach</h2>
+        <p>
+          Our study guides are summarized for exam preparation and quick
+          reference. Students should always cross-check doses, procedures,
+          regulations, and examination requirements against official textbooks,
+          the Indian Pharmacopoeia, and current {SITE.curriculum} guidelines
+          from their institution.
+        </p>
+
+        <h2>Get in touch</h2>
+        <p>
+          Spot a typo, outdated fact, or missing topic? Reach out anytime on our{' '}
+          <a href="/contact">Contact Us</a> page so we can review and improve
+          the notes.
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

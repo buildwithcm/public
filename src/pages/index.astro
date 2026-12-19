@@ -1,0 +1,606 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  enrichPosts,
+  formatShortDate,
+  groupPostsBySubject,
+} from '../lib/notes';
+
+const rawPosts = await getCollection('posts');
+const posts = enrichPosts(rawPosts);
+const allSubjects = groupPostsBySubject(posts);
+
+const siteUrl = new URL('/', Astro.site ?? Astro.url).toString();
+const homeDescription = SITE.homeDescription;
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: SITE.homeTitle,
+  description: homeDescription,
+  url: siteUrl,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: allSubjects.length,
+    itemListElement: allSubjects.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: s.subject,
+      description: s.description,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={SITE.homeTitle}
+  description={homeDescription}
+  activeSection="subjects"
+  jsonLd={homeJsonLd}
+>
+  <!-- Centered Hero Search Band -->
+  <section class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60">
+    <div class="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-12">
+      <div class="mx-auto max-w-3xl text-left sm:text-center">
+        <h1 class="font-display text-[1.75rem] leading-[1.15] font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-5xl dark:text-slate-50">
+          {SITE.homeHeadline}
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-lg dark:text-slate-400">
+          Structured {SITE.curriculum} revision notes across all {allSubjects.length}{' '}
+          subjects and {posts.length} chapters—built for quick exam review and
+          clear reading.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-6 max-w-3xl sm:mt-8">
+        <form
+          id="notes-search-form"
+          class="flex flex-col gap-2.5 sm:flex-row sm:gap-3"
+        >
+          <div class="relative flex-1">
+            <svg
+              class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="notes-search-input"
+              type="search"
+              placeholder="Search D.Pharm topics, limit tests, crude drugs..."
+              aria-label="Search D.Pharm subjects and chapters"
+              class="h-12 w-full rounded-xl border border-slate-300 bg-white pr-11 pl-10 text-base text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none md:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50 dark:placeholder:text-slate-500 dark:focus:border-blue-400"
+            />
+            <button
+              id="search-clear-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute top-1/2 right-1 min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <button
+            type="submit"
+            class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white transition-colors active:scale-[0.99] hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto sm:min-w-[148px] whitespace-nowrap shrink-0"
+          >
+            Search Notes
+          </button>
+        </form>
+
+        <!-- Quick Subject Filter Buttons — Horizontal Touch Scroller on Mobile -->
+        <div class="-mx-4 mt-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 text-xs text-slate-500 no-scrollbar sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 dark:text-slate-400">
+          <span class="hidden sm:inline">Subjects:</span>
+          <button
+            type="button"
+            data-filter-subject="All"
+            aria-pressed="true"
+            class="inline-flex min-h-[44px] items-center rounded-lg border border-blue-600 bg-blue-50 px-3.5 text-xs font-medium text-blue-700 transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 sm:min-h-[34px] sm:px-2.5 dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-300"
+          >
+            All ({allSubjects.length})
+          </button>
+          {allSubjects.map((group, idx) => (
+            <button
+              type="button"
+              data-filter-subject={group.subject}
+              aria-pressed="false"
+              class="inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-xs font-medium text-slate-700 transition-colors active:scale-[0.98] hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap shrink-0 sm:min-h-[34px] sm:px-2.5 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            >
+              0{idx + 1}. {group.subject}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-10">
+    <!-- 5-Subject Index Strip -->
+    <section
+      aria-label="5 Subjects Summary"
+      class="overflow-hidden rounded-2xl border border-slate-200 bg-white sm:rounded-xl dark:border-slate-800 dark:bg-slate-900"
+    >
+      <div class="grid grid-cols-2 divide-x divide-y divide-slate-200 lg:grid-cols-5 lg:divide-y-0 dark:divide-slate-800">
+        {allSubjects.slice(0, 5).map((group, idx) => (
+          <button
+            type="button"
+            data-summary-subject={group.subject}
+            aria-pressed="false"
+            class:list={[
+              'flex min-h-[44px] flex-col justify-between p-4 text-left transition-colors active:bg-slate-100 hover:bg-slate-50 sm:p-5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600 dark:hover:bg-slate-800/40',
+              idx === 4 && 'col-span-2 lg:col-span-1',
+            ]}
+          >
+            <div>
+              <span class="font-mono text-xs font-semibold tabular-nums text-blue-700 dark:text-blue-400">
+                Subject 0{idx + 1}
+              </span>
+              <h2 class="mt-1 font-display text-base font-semibold leading-snug text-slate-950 sm:text-lg dark:text-slate-50">
+                {group.subject}
+              </h2>
+            </div>
+            <p class="mt-2.5 font-mono text-xs tabular-nums text-slate-500 sm:mt-3 dark:text-slate-400">
+              {group.chapters.length}{' '}
+              {group.chapters.length === 1 ? 'chapter' : 'chapters'} ·{' '}
+              {group.totalMinutes} min
+            </p>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Directory Header -->
+    <div
+      id="subjects-directory"
+      class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div>
+        <h2
+          id="directory-heading"
+          class="font-display text-lg font-semibold tracking-tight text-slate-950 sm:text-xl dark:text-slate-50"
+        >
+          All Subjects &amp; Chapters
+        </h2>
+        <p
+          id="directory-count"
+          class="text-xs text-slate-500 tabular-nums dark:text-slate-400"
+        >
+          Showing {allSubjects.length} subjects · {posts.length} chapters
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          id="clear-filters-btn"
+          type="button"
+          class="hidden min-h-[44px] items-center text-xs font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 sm:min-h-0 dark:text-blue-400"
+        >
+          Show all 5 subjects
+        </button>
+
+        <a
+          href="/mock-test"
+          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors active:scale-[0.99] hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 sm:min-h-[38px] sm:rounded-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-700 dark:hover:bg-slate-800 dark:hover:text-blue-400 whitespace-nowrap shrink-0"
+        >
+          <svg
+            class="h-3.5 w-3.5 text-blue-600 dark:text-blue-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Mock Test (10 / 20 Marks)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Empty Search State -->
+    <div
+      id="empty-state"
+      class="hidden rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center sm:rounded-xl dark:border-slate-800 dark:bg-slate-900"
+    >
+      <p class="text-sm font-medium text-slate-800 dark:text-slate-200">
+        No subjects or chapters match your search.
+      </p>
+      <button
+        id="empty-reset-btn"
+        type="button"
+        class="mt-3 inline-flex min-h-[44px] items-center text-xs font-semibold text-blue-600 underline underline-offset-4 dark:text-blue-400"
+      >
+        Reset filters
+      </button>
+    </div>
+
+    <!-- 5 Subjects & Their Chapters Cards -->
+    <div id="subject-cards-list" class="space-y-6">
+      {allSubjects.map((group, subjectIdx) => {
+        const firstChapter = group.chapters[0];
+        return (
+          <section
+            data-subject-card={group.subject}
+            aria-labelledby={`subject-${group.subject}`}
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-white sm:rounded-xl dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div class="grid lg:grid-cols-12">
+              <!-- Left Column: Subject Summary -->
+              <div class="flex flex-col justify-between border-b border-slate-200 bg-slate-50/60 p-4 sm:p-6 lg:col-span-4 lg:border-r lg:border-b-0 lg:p-7 dark:border-slate-800 dark:bg-slate-950/40">
+                <div>
+                  <div class="flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400">
+                    <svg
+                      class="h-3.5 w-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 7v14"></path>
+                      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+                    </svg>
+                    <span class="font-mono tabular-nums">
+                      Subject {String(subjectIdx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3
+                    id={`subject-${group.subject}`}
+                    class="mt-2 font-display text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-slate-50"
+                  >
+                    {group.subject}
+                  </h3>
+
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {group.description}
+                  </p>
+
+                  <p class="mt-3 font-mono text-xs tabular-nums text-slate-500 sm:mt-4 dark:text-slate-400">
+                    {group.chapters.length}{' '}
+                    {group.chapters.length === 1 ? 'chapter' : 'chapters'} ·{' '}
+                    {group.totalMinutes} min read
+                  </p>
+                </div>
+
+                {firstChapter && (
+                  <div class="mt-4 sm:mt-6">
+                    <a
+                      href={`/post/${encodeURIComponent(firstChapter.slug)}`}
+                      class="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors active:scale-[0.99] hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 sm:w-auto sm:rounded-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-700 dark:hover:text-blue-400 whitespace-nowrap shrink-0"
+                    >
+                      <span>
+                        Start Chapter{' '}
+                        {String(firstChapter.entry.data.chapter).padStart(
+                          2,
+                          '0'
+                        )}
+                      </span>
+                      <svg
+                        class="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <!-- Right Column: Ordered Chapters List -->
+              <div class="divide-y divide-slate-200 lg:col-span-8 dark:divide-slate-800">
+                {group.chapters.map((chapter) => {
+                  const searchBlob = [
+                    group.subject,
+                    chapter.entry.data.title,
+                    chapter.entry.data.description,
+                    chapter.entry.data.tags.join(' '),
+                    chapter.plainSearchText,
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+                  const chapterUrl = `/post/${encodeURIComponent(chapter.slug)}`;
+
+                  return (
+                    <article
+                      data-chapter-item
+                      data-subject={group.subject}
+                      data-search={searchBlob}
+                      class="flex items-center justify-between gap-3 px-4 py-4 transition-colors active:bg-slate-100/70 hover:bg-slate-50/70 sm:px-6 sm:py-5 dark:active:bg-slate-800/50 dark:hover:bg-slate-800/30"
+                    >
+                      <a
+                        href={chapterUrl}
+                        class="group flex min-h-[52px] min-w-0 flex-1 items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+                      >
+                        <div class="min-w-0 flex-1">
+                          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                            <span class="font-mono font-semibold text-blue-700 dark:text-blue-400">
+                              Chapter{' '}
+                              {String(chapter.entry.data.chapter).padStart(
+                                2,
+                                '0'
+                              )}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <time
+                              datetime={chapter.entry.data.pubDate
+                                .toISOString()
+                                .slice(0, 10)}
+                            >
+                              {formatShortDate(chapter.entry.data.pubDate)}
+                            </time>
+                            <span aria-hidden="true">·</span>
+                            <span>{chapter.readingMinutes} min read</span>
+                          </div>
+
+                          <h4 class="mt-1 font-display text-base font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-blue-600 sm:text-lg dark:text-slate-50 dark:group-hover:text-blue-400">
+                            {chapter.entry.data.title}
+                          </h4>
+                          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+                            {chapter.entry.data.description}
+                          </p>
+                        </div>
+
+                        <svg
+                          class="h-5 w-5 shrink-0 text-slate-400 sm:hidden"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                      </a>
+
+                      <div class="hidden items-center shrink-0 sm:flex">
+                        <a
+                          href={chapterUrl}
+                          class="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-blue-700 dark:hover:bg-slate-800 dark:hover:text-blue-400 whitespace-nowrap shrink-0"
+                        >
+                          <span>Read</span>
+                          <svg
+                            class="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var selectedSubject = 'All';
+      var searchInput = document.getElementById('notes-search-input');
+      var searchForm = document.getElementById('notes-search-form');
+      var searchClearBtn = document.getElementById('search-clear-btn');
+      var clearFiltersBtn = document.getElementById('clear-filters-btn');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var emptyState = document.getElementById('empty-state');
+      var directoryHeading = document.getElementById('directory-heading');
+      var directoryCount = document.getElementById('directory-count');
+      var filterButtons = document.querySelectorAll('[data-filter-subject]');
+      var summaryButtons = document.querySelectorAll('[data-summary-subject]');
+      var subjectCards = document.querySelectorAll('[data-subject-card]');
+
+      var activeFilterClasses = [
+        'border-blue-600',
+        'bg-blue-50',
+        'text-blue-700',
+        'dark:border-blue-400',
+        'dark:bg-blue-950/40',
+        'dark:text-blue-300',
+      ];
+      var inactiveFilterClasses = [
+        'border-slate-200',
+        'bg-slate-50',
+        'text-slate-700',
+        'dark:border-slate-800',
+        'dark:bg-slate-950',
+        'dark:text-slate-300',
+      ];
+
+      function updateFilterUI() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+        if (searchClearBtn) {
+          searchClearBtn.classList.toggle('hidden', q.length === 0);
+          searchClearBtn.classList.toggle('flex', q.length > 0);
+        }
+
+        filterButtons.forEach(function (btn) {
+          var subj = btn.getAttribute('data-filter-subject');
+          var isActive = subj === selectedSubject;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          activeFilterClasses.forEach(function (c) {
+            btn.classList.toggle(c, isActive);
+          });
+          inactiveFilterClasses.forEach(function (c) {
+            btn.classList.toggle(c, !isActive);
+          });
+        });
+
+        summaryButtons.forEach(function (btn) {
+          var subj = btn.getAttribute('data-summary-subject');
+          var isActive = subj === selectedSubject;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.classList.toggle('bg-blue-50/70', isActive);
+          btn.classList.toggle('dark:bg-blue-950/25', isActive);
+        });
+
+        var visibleSubjects = 0;
+        var visibleChapters = 0;
+
+        subjectCards.forEach(function (card) {
+          var cardSubject = card.getAttribute('data-subject-card') || '';
+          var subjectAllowed =
+            selectedSubject === 'All' || cardSubject === selectedSubject;
+
+          var chapters = card.querySelectorAll('[data-chapter-item]');
+          var cardVisibleChapters = 0;
+
+          chapters.forEach(function (chapterEl) {
+            var searchBlob = chapterEl.getAttribute('data-search') || '';
+            var matchesQuery = !q || searchBlob.indexOf(q) !== -1;
+            var showChapter = subjectAllowed && matchesQuery;
+            chapterEl.classList.toggle('hidden', !showChapter);
+            if (showChapter) {
+              cardVisibleChapters += 1;
+            }
+          });
+
+          var showCard = subjectAllowed && cardVisibleChapters > 0;
+          card.classList.toggle('hidden', !showCard);
+          if (showCard) {
+            visibleSubjects += 1;
+            visibleChapters += cardVisibleChapters;
+          }
+        });
+
+        if (directoryHeading) {
+          directoryHeading.textContent =
+            selectedSubject === 'All'
+              ? 'All Subjects & Chapters'
+              : selectedSubject + ' Chapters';
+        }
+
+        if (directoryCount) {
+          var subjLabel = visibleSubjects === 1 ? 'subject' : 'subjects';
+          var chapLabel = visibleChapters === 1 ? 'chapter' : 'chapters';
+          directoryCount.textContent =
+            'Showing ' +
+            visibleSubjects +
+            ' ' +
+            subjLabel +
+            ' · ' +
+            visibleChapters +
+            ' ' +
+            chapLabel;
+        }
+
+        var hasActiveFilters = selectedSubject !== 'All' || q.length > 0;
+        if (clearFiltersBtn) {
+          clearFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+          clearFiltersBtn.classList.toggle('inline-flex', hasActiveFilters);
+        }
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleSubjects > 0);
+        }
+      }
+
+      function toggleSubject(subjectName) {
+        if (subjectName === 'All') {
+          selectedSubject = 'All';
+        } else {
+          selectedSubject =
+            selectedSubject === subjectName ? 'All' : subjectName;
+        }
+        updateFilterUI();
+      }
+
+      function resetAll() {
+        selectedSubject = 'All';
+        if (searchInput) searchInput.value = '';
+        updateFilterUI();
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var subj = btn.getAttribute('data-filter-subject') || 'All';
+          toggleSubject(subj);
+        });
+      });
+
+      summaryButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var subj = btn.getAttribute('data-summary-subject') || 'All';
+          toggleSubject(subj);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', updateFilterUI);
+      }
+
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          updateFilterUI();
+        });
+      }
+
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', resetAll);
+      }
+
+      if (emptyResetBtn) {
+        emptyResetBtn.addEventListener('click', resetAll);
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          updateFilterUI();
+          var dir = document.getElementById('subjects-directory');
+          if (dir) {
+            dir.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

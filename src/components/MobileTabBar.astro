@@ -1,0 +1,126 @@
+---
+export interface Props {
+  activeSection: 'subjects' | 'index' | 'syllabus' | 'mock-test';
+}
+
+const { activeSection } = Astro.props;
+---
+
+<nav
+  aria-label="Mobile bottom navigation"
+  class="fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe md:hidden dark:border-slate-800 dark:bg-[#0B0F17]/95"
+>
+  <div class="mx-auto grid h-14 max-w-md grid-cols-4 items-center">
+    <a
+      href="/"
+      aria-current={activeSection === 'subjects' ? 'page' : undefined}
+      class:list={[
+        'flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 py-1 text-[11px] font-medium tracking-tight transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600',
+        activeSection === 'subjects'
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100',
+      ]}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={activeSection === 'subjects' ? '2.3' : '1.8'}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 7v14"></path>
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+      </svg>
+      <span class="whitespace-nowrap">Subjects</span>
+    </a>
+
+    <a
+      href="/chapters"
+      aria-current={activeSection === 'index' ? 'page' : undefined}
+      class:list={[
+        'flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 py-1 text-[11px] font-medium tracking-tight transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600',
+        activeSection === 'index'
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100',
+      ]}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={activeSection === 'index' ? '2.3' : '1.8'}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="8" x2="21" y1="6" y2="6"></line>
+        <line x1="8" x2="21" y1="12" y2="12"></line>
+        <line x1="8" x2="21" y1="18" y2="18"></line>
+        <line x1="3" x2="3.01" y1="6" y2="6"></line>
+        <line x1="3" x2="3.01" y1="12" y2="12"></line>
+        <line x1="3" x2="3.01" y1="18" y2="18"></line>
+      </svg>
+      <span class="whitespace-nowrap">Index</span>
+    </a>
+
+    <a
+      href="/mock-test"
+      aria-current={activeSection === 'mock-test' ? 'page' : undefined}
+      class:list={[
+        'flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 py-1 text-[11px] font-medium tracking-tight transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600',
+        activeSection === 'mock-test'
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100',
+      ]}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={activeSection === 'mock-test' ? '2.3' : '1.8'}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+        <path d="m9 14 2 2 4-4"></path>
+      </svg>
+      <span class="whitespace-nowrap">Mock Test</span>
+    </a>
+
+    <a
+      href="/syllabus"
+      aria-current={activeSection === 'syllabus' ? 'page' : undefined}
+      class:list={[
+        'flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 py-1 text-[11px] font-medium tracking-tight transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600',
+        activeSection === 'syllabus'
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100',
+      ]}
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={activeSection === 'syllabus' ? '2.3' : '1.8'}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+        <path d="M10 9H8"></path>
+        <path d="M16 13H8"></path>
+        <path d="M16 17H8"></path>
+      </svg>
+      <span class="whitespace-nowrap">Syllabus</span>
+    </a>
+  </div>
+</nav>

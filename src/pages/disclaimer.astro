@@ -1,0 +1,74 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = `Disclaimer — ${SITE.name}`;
+const description = `Educational disclaimer for ${SITE.name}, covering study notes, mock tests, medical accuracy, external links, and advertising.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="legal"
+>
+  <main class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+    <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <p class="font-mono text-xs font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+        Last updated: {SITE.policyLastUpdated}
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-4xl dark:text-slate-50">
+        Disclaimer
+      </h1>
+
+      <div class="prose-notes mt-6 max-w-2xl">
+        <p>
+          All content published on <strong>{SITE.name}</strong> is provided in
+          good faith for general educational and exam-revision purposes only.
+        </p>
+
+        <h2>1. Not medical or professional advice</h2>
+        <p>
+          The notes, tables, definitions, and mock test questions on this site
+          are intended solely as {SITE.program} study aids. They do not
+          constitute medical, diagnostic, prescribing, legal, or professional
+          pharmacy advice. Always consult a qualified healthcare professional
+          for patient care decisions.
+        </p>
+
+        <h2>2. Accuracy &amp; syllabus alignment</h2>
+        <p>
+          We aim to keep study materials accurate and aligned with the{' '}
+          {SITE.curriculum} curriculum, but we cannot guarantee that every note,
+          figure, or practice question is completely free of errors or up to
+          date with every regulatory or university revision. Always verify
+          critical details against official textbooks, the Indian Pharmacopoeia,
+          and notices from the Pharmacy Council of India or your examining
+          board.
+        </p>
+
+        <h2>3. Official affiliation</h2>
+        <p>
+          {SITE.name} is an independent study resource and is not officially
+          affiliated with, endorsed by, or sponsored by the Pharmacy Council of
+          India (PCI) or any university or examining authority.
+        </p>
+
+        <h2>4. External links &amp; advertisements</h2>
+        <p>
+          Pages on this site may include links to external websites or display
+          third-party advertisements. We do not endorse or take responsibility
+          for the accuracy, availability, or policies of external sites or
+          advertised products.
+        </p>
+
+        <h2>5. Consent &amp; contact</h2>
+        <p>
+          By using {SITE.name}, you agree to this disclaimer. If you spot an
+          inaccuracy that should be corrected, please email{' '}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> or
+          visit our <a href="/contact">Contact Us</a> page.
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

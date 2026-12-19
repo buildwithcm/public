@@ -1,0 +1,259 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import Header from '../components/Header.astro';
+import MobileTabBar from '../components/MobileTabBar.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  activeSection?: 'subjects' | 'index' | 'syllabus' | 'mock-test' | 'legal';
+  ogType?: 'website' | 'article';
+  robots?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  activeSection = 'subjects',
+  ogType = 'website',
+  robots = 'index, follow',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url
+).toString();
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  description: SITE.description,
+  inLanguage: 'en',
+  educationalLevel: SITE.program,
+  url: new URL('/', Astro.site ?? Astro.url).toString(),
+};
+
+const safeWebsiteJson = JSON.stringify(websiteSchema).replace(/</g, '\\u003c');
+const safePageJson = jsonLd
+  ? JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+  : null;
+
+const rawVerification = SITE.googleSiteVerification.trim();
+const googleSiteVerification = /^[A-Za-z0-9._-]+$/.test(rawVerification)
+  ? rawVerification
+  : '';
+
+const rawGaId = SITE.gaMeasurementId.trim();
+const gaMeasurementId = /^(G|AW|GT)-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : '';
+
+const rawAdsenseId = SITE.adsenseClientId.trim();
+const adsenseClientId = /^ca-pub-\d{10,20}$/.test(rawAdsenseId)
+  ? rawAdsenseId
+  : '';
+
+const gaInitScript = gaMeasurementId
+  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)});`
+  : '';
+
+const headerSection: 'subjects' | 'index' | 'syllabus' | 'mock-test' =
+  activeSection === 'legal' ? 'subjects' : activeSection;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {googleSiteVerification && (
+      <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={SITE.faviconUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} ${SITE.program} RSS Feed`}
+      href="/rss.xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={safeWebsiteJson} />
+    {safePageJson && (
+      <script type="application/ld+json" set:html={safePageJson} />
+    )}
+    {gaMeasurementId && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+        />
+        <script is:inline set:html={gaInitScript} />
+      </>
+    )}
+    {adsenseClientId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClientId)}`}
+        crossorigin="anonymous"
+      />
+    )}
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('astrolabe-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#F8FAFC] text-slate-900 antialiased transition-colors duration-200 dark:bg-[#0B0F17] dark:text-slate-100">
+    <Header activeSection={headerSection} />
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <footer class="border-t border-slate-200 bg-white pt-7 pb-24 md:py-8 dark:border-slate-800 dark:bg-[#0B0F17]">
+      <div class="mx-auto max-w-6xl space-y-4 px-4 text-xs text-slate-500 sm:px-6 dark:text-slate-400">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>{SITE.footerText}</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a
+              href="/chapters"
+              class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+            >
+              Index
+            </a>
+            <a
+              href="/mock-test"
+              class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+            >
+              Mock Test
+            </a>
+            <a
+              href="/syllabus"
+              class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+            >
+              Syllabus
+            </a>
+            <a
+              href="/sitemap-index.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+            >
+              Sitemap
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-slate-100 pt-3 dark:border-slate-800/80">
+          <a
+            href="/about"
+            class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+          >
+            About Us
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+          >
+            Contact Us
+          </a>
+          <a
+            href="/privacy-policy"
+            class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+          >
+            Privacy Policy
+          </a>
+          <a
+            href="/dmca"
+            class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+          >
+            DMCA
+          </a>
+          <a
+            href="/disclaimer"
+            class="inline-flex min-h-[44px] items-center hover:text-slate-950 md:min-h-0 dark:hover:text-slate-200"
+          >
+            Disclaimer
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <MobileTabBar activeSection={headerSection} />
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        function syncAria() {
+          if (!btn) return;
+          var dark = document.documentElement.classList.contains('dark');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          btn.setAttribute(
+            'aria-label',
+            dark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+        }
+        function toggleTheme() {
+          var nextDark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', nextDark);
+          try {
+            localStorage.setItem('astrolabe-theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncAria();
+        }
+        syncAria();
+        if (btn) {
+          btn.addEventListener('click', toggleTheme);
+        }
+        window.addEventListener('keydown', function (event) {
+          var target = event.target;
+          var tag = target && target.tagName;
+          var isEditable =
+            tag === 'INPUT' ||
+            tag === 'TEXTAREA' ||
+            (target && target.isContentEditable);
+          if (isEditable || event.metaKey || event.ctrlKey || event.altKey) {
+            return;
+          }
+          if (event.key && event.key.toLowerCase() === 't') {
+            toggleTheme();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

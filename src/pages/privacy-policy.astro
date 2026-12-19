@@ -1,0 +1,123 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = `Privacy Policy — ${SITE.name}`;
+const description = `Privacy Policy for ${SITE.name}, covering local browser storage, cookies, optional Google Analytics, Google AdSense advertising, and your privacy rights.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="legal"
+>
+  <main class="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-10">
+    <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <p class="font-mono text-xs font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
+        Last updated: {SITE.policyLastUpdated}
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:text-4xl dark:text-slate-50">
+        Privacy Policy
+      </h1>
+
+      <div class="prose-notes mt-6 max-w-2xl">
+        <p>
+          At <strong>{SITE.name}</strong>, your privacy matters. This policy
+          explains what information is collected when you visit our website and
+          how it is used.
+        </p>
+
+        <h2>1. No accounts or personal database</h2>
+        <p>
+          {SITE.name} is a static educational website. We do not ask you to
+          create an account, log in, upload files, or submit personal forms, and
+          we do not operate a database storing visitor profiles.
+        </p>
+
+        <h2>2. Browser local storage</h2>
+        <p>
+          To make studying more convenient, your browser stores two small,
+          non-personal preferences locally on your own device:
+        </p>
+        <ul>
+          <li>
+            <strong>Reading theme:</strong> Light or dark mode preference.
+          </li>
+          <li>
+            <strong>Mock test best scores:</strong> Your highest practice score
+            per subject, visible only on your device.
+          </li>
+        </ul>
+        <p>
+          This data never leaves your device unless you clear or reset it in
+          your browser settings.
+        </p>
+
+        <h2>3. Log files &amp; analytics</h2>
+        <p>
+          Like most websites, our hosting provider may automatically record
+          standard technical logs (such as IP address, browser type, referring
+          page, and timestamp) to keep the site reliable and secure. If enabled,
+          <strong>Google Analytics</strong> uses cookies to measure aggregate
+          traffic and popular study pages—you can learn more in{' '}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google&apos;s Privacy Policy
+          </a>
+          .
+        </p>
+
+        <h2>4. Cookies &amp; Google AdSense</h2>
+        <p>
+          If advertising is enabled through <strong>Google AdSense</strong>,
+          Google and third-party vendors may use cookies (including the
+          DoubleClick cookie) to serve ads based on your prior visits to this
+          website or other websites on the internet.
+        </p>
+        <ul>
+          <li>
+            You can opt out of personalized advertising by visiting{' '}
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Ads Settings
+            </a>
+            .
+          </li>
+          <li>
+            You can also manage or disable cookies directly in your browser
+            settings.
+          </li>
+        </ul>
+
+        <h2>5. Third-party links</h2>
+        <p>
+          Our pages may link to external websites (for example, official
+          syllabus resources or policy pages). We do not control the privacy
+          practices or content of third-party sites.
+        </p>
+
+        <h2>6. Children&apos;s privacy</h2>
+        <p>
+          {SITE.name} does not knowingly collect personally identifiable
+          information from children under the age of 13. If you believe a child
+          has shared personal information with us via email, please contact us
+          so we can delete it promptly.
+        </p>
+
+        <h2>7. Changes &amp; contact</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Any updates will
+          be posted on this page with a revised date. For questions, email us at{' '}
+          <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> or
+          visit our <a href="/contact">Contact Us</a> page.
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

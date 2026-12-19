@@ -1,0 +1,1672 @@
+---
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import mockData from '../data/mock-questions.json';
+
+const totalQuestions = mockData.subjects.reduce(
+  (sum, s) => sum + s.questions.length,
+  0
+);
+
+const title = `Mock Test — ${SITE.name} ${SITE.program} MCQ Practice`;
+const description =
+  `Practice ${SITE.program} MCQs across Pharmaceutics, Pharmaceutical Chemistry, Pharmacognosy, Anatomy, and Social Pharmacy. Choose 10 or 20 marks (1 mark and 30 sec per question).`;
+
+const pageUrl = new URL('/mock-test', Astro.site ?? Astro.url).toString();
+
+const quizJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Quiz',
+  name: `${SITE.program} Subject-Wise Mock Test`,
+  description,
+  url: pageUrl,
+  educationalLevel: SITE.program,
+  assesses: `${SITE.program} (${SITE.curriculum}) subjects`,
+};
+
+const safeBankJson = JSON.stringify(mockData).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeSection="mock-test"
+  jsonLd={quizJsonLd}
+>
+  <main
+    id="mock-main"
+    class="mx-auto max-w-6xl space-y-5 px-4 py-4 sm:space-y-8 sm:px-6 sm:py-10"
+  >
+    <!-- STATE 1: TEST SETUP -->
+    <section id="mock-setup" class="space-y-4 sm:space-y-8">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:rounded-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[11px] font-semibold tracking-wider text-blue-700 uppercase sm:text-xs dark:text-blue-400">
+            Practice Test · {totalQuestions} Demo MCQs
+          </p>
+          <h1 class="mt-1.5 font-display text-2xl leading-tight font-bold tracking-tight text-slate-950 [text-wrap:balance] sm:mt-2 sm:text-4xl dark:text-slate-50">
+            {SITE.program} Mock Test
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+            Choose any subject or mixed mode. Each question is{' '}
+            <strong class="font-semibold text-slate-900 dark:text-slate-100">
+              1 mark · 30 sec
+            </strong>{' '}
+            with instant explanations.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-start">
+        <!-- Subject Selector: Native full-width tap rows on mobile, 2-col grid on sm+ -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white sm:rounded-xl sm:p-6 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
+          <div class="border-b border-slate-100 px-4 py-3.5 sm:border-0 sm:px-0 sm:py-0 dark:border-slate-800">
+            <h2 class="font-display text-base font-semibold text-slate-950 sm:text-lg dark:text-slate-50">
+              1. Choose Subject
+            </h2>
+            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              Tap one subject or mix all {mockData.subjects.length} subjects.
+            </p>
+          </div>
+
+          <div
+            id="subject-selector"
+            role="radiogroup"
+            aria-label="Select mock test subject"
+            class="divide-y divide-slate-100 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 dark:divide-slate-800"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-subject-id="all"
+              class="group flex min-h-[64px] w-full items-center justify-between gap-3 bg-blue-50/70 px-4 py-3.5 text-left transition-colors active:bg-blue-100/70 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600 sm:min-h-[82px] sm:flex-col sm:items-stretch sm:rounded-xl sm:border sm:border-blue-600 sm:p-4 dark:bg-blue-950/30 dark:active:bg-blue-950/50 dark:sm:border-blue-400"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-xs tabular-nums">
+                  <span class="font-mono font-semibold text-blue-700 dark:text-blue-400">
+                    ALL
+                  </span>
+                  <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">
+                    ·
+                  </span>
+                  <span class="font-mono text-slate-500 dark:text-slate-400">
+                    {totalQuestions} MCQs
+                  </span>
+                </div>
+                <p class="mt-0.5 truncate font-display text-[15px] font-semibold text-slate-950 sm:mt-1.5 sm:text-base dark:text-slate-50">
+                  All Subjects (Mixed)
+                </p>
+                <p
+                  data-best-for="all"
+                  class="mt-0.5 hidden font-mono text-[11px] tabular-nums text-emerald-700 dark:text-emerald-400"
+                ></p>
+              </div>
+              <span
+                data-radio-dot
+                aria-hidden="true"
+                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-blue-600 bg-blue-600 sm:hidden dark:border-blue-400 dark:bg-blue-400"
+              >
+                <span class="h-2 w-2 rounded-full bg-white dark:bg-slate-950"></span>
+              </span>
+            </button>
+
+            {mockData.subjects.map((subj) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked="false"
+                data-subject-id={subj.id}
+                class="group flex min-h-[64px] w-full items-center justify-between gap-3 bg-white px-4 py-3.5 text-left transition-colors active:bg-slate-50 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-600 sm:min-h-[82px] sm:flex-col sm:items-stretch sm:rounded-xl sm:border sm:border-slate-200 sm:p-4 sm:hover:border-slate-300 dark:bg-slate-900 dark:active:bg-slate-800/60 dark:hover:bg-slate-800/40 dark:sm:border-slate-800 dark:sm:hover:border-slate-700"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 text-xs tabular-nums">
+                    <span class="font-mono font-semibold text-blue-700 dark:text-blue-400">
+                      {subj.code}
+                    </span>
+                    <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">
+                      ·
+                    </span>
+                    <span class="font-mono text-slate-500 dark:text-slate-400">
+                      {subj.questions.length} MCQs
+                    </span>
+                  </div>
+                  <p class="mt-0.5 truncate font-display text-[15px] font-semibold text-slate-950 sm:mt-1.5 sm:text-base dark:text-slate-50">
+                    {subj.name}
+                  </p>
+                  <p
+                    data-best-for={subj.id}
+                    class="mt-0.5 hidden font-mono text-[11px] tabular-nums text-emerald-700 dark:text-emerald-400"
+                  ></p>
+                </div>
+                <span
+                  data-radio-dot
+                  aria-hidden="true"
+                  class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-slate-300 bg-transparent sm:hidden dark:border-slate-600"
+                >
+                  <span class="hidden h-2 w-2 rounded-full bg-white dark:bg-slate-950"></span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Marks & Launch Panel -->
+        <aside class="rounded-2xl border border-slate-200 bg-white p-4 sm:rounded-xl sm:p-6 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+          <h2 class="font-display text-base font-semibold text-slate-950 sm:text-lg dark:text-slate-50">
+            2. Test Length
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Each question = 1 mark · 30 sec per question.
+          </p>
+
+          <div
+            role="radiogroup"
+            aria-label="Select total marks"
+            class="mt-3.5 grid grid-cols-2 gap-3"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-marks="10"
+              class="flex min-h-[76px] flex-col items-start justify-center rounded-xl border border-blue-600 bg-blue-50/70 p-4 text-left transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-blue-400 dark:bg-blue-950/30"
+            >
+              <span class="font-display text-2xl font-bold leading-none tabular-nums text-slate-950 dark:text-slate-50">
+                10 Marks
+              </span>
+              <span class="mt-1.5 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                10 Q · 5 min
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-marks="20"
+              class="flex min-h-[76px] flex-col items-start justify-center rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors active:scale-[0.98] hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800/50"
+            >
+              <span class="font-display text-2xl font-bold leading-none tabular-nums text-slate-950 dark:text-slate-50">
+                20 Marks
+              </span>
+              <span class="mt-1.5 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                20 Q · 10 min
+              </span>
+            </button>
+          </div>
+
+          <label class="mt-4 flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 text-sm font-medium text-slate-800 select-none dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-200">
+            <span>Shuffle questions</span>
+            <input
+              id="shuffle-toggle"
+              type="checkbox"
+              checked
+              class="h-5 w-5 rounded border-slate-300 accent-blue-600 dark:border-slate-600 dark:accent-blue-400"
+            />
+          </label>
+
+          <dl class="mt-4 divide-y divide-slate-100 border-t border-slate-100 text-xs dark:divide-slate-800 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-3 py-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Subject</dt>
+              <dd
+                id="setup-summary-subject"
+                class="truncate font-semibold text-slate-900 dark:text-slate-100"
+              >
+                All Subjects (Mixed)
+              </dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Format</dt>
+              <dd
+                id="setup-summary-marks"
+                class="font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100"
+              >
+                10 marks · 5 min
+              </dd>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-2.5">
+              <dt class="text-slate-500 dark:text-slate-400">Negative Marking</dt>
+              <dd class="font-semibold text-slate-900 dark:text-slate-100">
+                None
+              </dd>
+            </div>
+          </dl>
+
+          <p
+            id="setup-error"
+            class="mt-3 hidden text-xs font-medium text-rose-700 dark:text-rose-400"
+            role="alert"
+          ></p>
+
+          <button
+            id="start-test-btn"
+            type="button"
+            class="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white transition-colors active:scale-[0.98] hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap"
+          >
+            <span>Start Mock Test</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STATE 2: ACTIVE QUIZ (Mobile Focus Mode) -->
+    <section id="mock-quiz" class="hidden pb-24 md:pb-0">
+      <!-- Compact Sticky Top Bar -->
+      <div class="sticky top-0 z-30 -mx-4 border-b border-slate-200 bg-white/95 backdrop-blur-md md:static md:mx-0 md:mb-6 md:overflow-hidden md:rounded-xl md:border dark:border-slate-800 dark:bg-[#0B0F17]/95 dark:md:bg-slate-900">
+        <div class="flex h-13 items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <button
+              id="quiz-exit-btn"
+              type="button"
+              aria-label="Exit mock test"
+              class="inline-flex h-10 w-10 -ml-2 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors active:bg-slate-100 hover:bg-slate-100 hover:text-slate-950 md:hidden dark:text-slate-300 dark:active:bg-slate-800 dark:hover:bg-slate-800"
+            >
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+
+            <div class="min-w-0">
+              <p
+                id="quiz-subject-label"
+                class="truncate font-mono text-xs font-semibold text-blue-700 dark:text-blue-400"
+              >
+                Pharmaceutics
+              </p>
+              <p class="truncate text-[11px] text-slate-500 tabular-nums sm:text-xs dark:text-slate-400">
+                <span id="quiz-progress-text">Q1 of 10</span>
+                <span aria-hidden="true"> · </span>
+                <span id="quiz-answered-text">0 answered</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+            <div
+              id="quiz-timer"
+              aria-live="polite"
+              class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:bg-slate-800/80 dark:text-slate-100"
+            >
+              <svg
+                class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="quiz-timer-value">05:00</span>
+            </div>
+
+            <button
+              id="quiz-exit-btn-desktop"
+              type="button"
+              class="hidden min-h-[40px] items-center rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 md:inline-flex dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              Exit
+            </button>
+          </div>
+        </div>
+        <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
+          <div
+            id="quiz-progress-bar"
+            class="h-full w-full origin-left bg-blue-600 transition-transform duration-200 dark:bg-blue-400"
+            style="transform: scaleX(0);"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Inline Exit Confirmation -->
+      <div
+        id="exit-confirm-bar"
+        class="mt-4 hidden rounded-2xl border border-slate-300 bg-white p-4 text-sm text-slate-900 shadow-sm md:mt-0 md:mb-5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      >
+        <p class="font-medium">Exit this mock test? Your current answers will be cleared.</p>
+        <div class="mt-3 flex gap-2">
+          <button
+            id="confirm-exit-yes"
+            type="button"
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 text-xs font-semibold text-white hover:bg-rose-700 sm:flex-none sm:rounded-lg"
+          >
+            Exit Test
+          </button>
+          <button
+            id="confirm-exit-cancel"
+            type="button"
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 sm:flex-none sm:rounded-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            Keep Going
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 grid gap-6 md:mt-0 lg:grid-cols-12 lg:items-start">
+        <!-- Question Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:rounded-xl sm:p-8 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+            <span
+              id="question-kicker"
+              class="font-mono font-semibold text-slate-700 dark:text-slate-300"
+            >
+              Q01 · 1 mark
+            </span>
+            <span id="question-subject-meta" class="truncate">Pharmaceutics</span>
+          </div>
+
+          <h2
+            id="question-text"
+            class="mt-3 font-display text-lg leading-snug font-semibold text-slate-950 sm:text-2xl dark:text-slate-50"
+          ></h2>
+
+          <div
+            id="options-container"
+            role="radiogroup"
+            aria-label="Answer options"
+            class="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3"
+          ></div>
+
+          <div class="mt-4 flex items-center justify-between md:hidden">
+            <button
+              id="clear-choice-btn-mobile"
+              type="button"
+              class="inline-flex min-h-[44px] items-center text-xs font-medium text-slate-500 underline underline-offset-4 disabled:no-underline disabled:opacity-40 dark:text-slate-400"
+            >
+              Clear selection
+            </button>
+            <button
+              id="submit-inline-mobile"
+              type="button"
+              class="inline-flex min-h-[44px] items-center text-xs font-semibold text-blue-600 dark:text-blue-400"
+            >
+              Finish &amp; Submit
+            </button>
+          </div>
+
+          <!-- Inline Unanswered Confirmation Warning -->
+          <div
+            id="submit-confirm-bar"
+            class="mt-5 hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200"
+          >
+            <p id="submit-confirm-text" class="font-medium"></p>
+            <div class="mt-3 flex gap-2">
+              <button
+                id="confirm-submit-yes"
+                type="button"
+                class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-700 sm:flex-none sm:rounded-lg"
+              >
+                Submit Anyway
+              </button>
+              <button
+                id="confirm-submit-cancel"
+                type="button"
+                class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50 sm:flex-none sm:rounded-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                Keep Answering
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation Controls -->
+          <div class="mt-6 hidden flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 md:flex dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <button
+                id="prev-question-btn"
+                type="button"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
+              >
+                Previous
+              </button>
+              <button
+                id="clear-choice-btn"
+                type="button"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 whitespace-nowrap"
+              >
+                Clear
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="next-question-btn"
+                type="button"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white whitespace-nowrap"
+              >
+                Next Question
+              </button>
+              <button
+                id="submit-test-btn"
+                type="button"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap"
+              >
+                Submit Test
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Inline Question Palette -->
+        <aside class="hidden rounded-xl border border-slate-200 bg-white p-6 lg:col-span-4 lg:block dark:border-slate-800 dark:bg-slate-900">
+          <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            Question Palette
+          </p>
+          <div
+            id="question-palette"
+            class="mt-4 grid grid-cols-5 gap-2"
+            aria-label="Jump to question"
+          ></div>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded border border-blue-600 bg-blue-600"></span>
+              Answered
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"></span>
+              Not answered
+            </span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Mobile Sticky Bottom Thumb-Zone Action Bar -->
+      <div
+        id="mobile-quiz-dock"
+        class="fixed right-0 bottom-0 left-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-2.5 backdrop-blur-md pb-safe md:hidden dark:border-slate-800 dark:bg-[#0B0F17]/95"
+      >
+        <div class="mx-auto grid max-w-md grid-cols-12 items-center gap-2 pb-2.5">
+          <button
+            id="prev-question-btn-mobile"
+            type="button"
+            aria-label="Previous question"
+            class="col-span-3 inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 transition-transform active:scale-[0.97] disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            Prev
+          </button>
+
+          <button
+            id="open-palette-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="palette-sheet"
+            class="col-span-4 inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs font-semibold tabular-nums text-slate-800 transition-transform active:scale-[0.97] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <svg
+              class="h-4 w-4 text-slate-500 dark:text-slate-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span id="mobile-palette-count">0/10</span>
+          </button>
+
+          <button
+            id="next-or-submit-mobile"
+            type="button"
+            class="col-span-5 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white transition-transform active:scale-[0.97] hover:bg-blue-700"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Question Palette Bottom Sheet -->
+      <div
+        id="palette-sheet-backdrop"
+        class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-[2px] lg:hidden"
+        aria-hidden="true"
+      ></div>
+      <div
+        id="palette-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Question palette"
+        class="fixed right-0 bottom-0 left-0 z-50 hidden max-h-[82vh] flex-col rounded-t-3xl border-t border-slate-200 bg-white shadow-2xl pb-safe lg:hidden dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="pt-3 pb-1">
+          <div class="mx-auto h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+        </div>
+        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3 dark:border-slate-800">
+          <div>
+            <p class="font-display text-base font-semibold text-slate-950 dark:text-slate-50">
+              Jump to Question
+            </p>
+            <p
+              id="sheet-answered-summary"
+              class="text-xs text-slate-500 tabular-nums dark:text-slate-400"
+            >
+              0 of 10 answered
+            </p>
+          </div>
+          <button
+            id="close-palette-btn"
+            type="button"
+            aria-label="Close question palette"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="overflow-y-auto p-5">
+          <div id="question-palette-mobile" class="grid grid-cols-5 gap-2.5"></div>
+          <div class="mt-4 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded border border-blue-600 bg-blue-600"></span>
+              Answered
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-3 w-3 rounded border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"></span>
+              Unanswered
+            </span>
+          </div>
+        </div>
+        <div class="border-t border-slate-100 p-4 dark:border-slate-800">
+          <button
+            id="submit-from-sheet-btn"
+            type="button"
+            class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white transition-transform active:scale-[0.98] hover:bg-blue-700"
+          >
+            Submit Mock Test
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATE 3: RESULTS & ANSWER REVIEW -->
+    <section id="mock-results" class="hidden space-y-5 sm:space-y-8">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-xl sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p
+              id="results-status-badge"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase"
+            ></p>
+            <h1 class="mt-1.5 font-display text-4xl font-bold tracking-tight tabular-nums text-slate-950 sm:text-5xl dark:text-slate-50">
+              <span id="results-score">0</span> / <span id="results-total">10</span> Marks
+            </h1>
+            <p
+              id="results-subtitle"
+              class="mt-1.5 text-sm text-slate-600 tabular-nums dark:text-slate-400"
+            ></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+            <button
+              id="retake-test-btn"
+              type="button"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white transition-colors active:scale-[0.98] hover:bg-blue-700 sm:min-h-[44px] sm:rounded-lg sm:text-xs whitespace-nowrap"
+            >
+              Retake Test
+            </button>
+            <button
+              id="change-subject-btn"
+              type="button"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 transition-colors active:scale-[0.98] hover:bg-slate-50 sm:min-h-[44px] sm:rounded-lg sm:text-xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              Change Subject
+            </button>
+          </div>
+        </div>
+
+        <dl class="mt-6 grid grid-cols-4 gap-2 border-t border-slate-100 pt-5 text-center sm:gap-4 sm:pt-6 sm:text-left dark:border-slate-800">
+          <div>
+            <dt class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+              Correct
+            </dt>
+            <dd
+              id="results-correct"
+              class="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-700 sm:text-2xl dark:text-emerald-400"
+            >
+              0
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+              Wrong
+            </dt>
+            <dd
+              id="results-wrong"
+              class="mt-1 font-mono text-xl font-bold tabular-nums text-rose-700 sm:text-2xl dark:text-rose-400"
+            >
+              0
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+              Skipped
+            </dt>
+            <dd
+              id="results-skipped"
+              class="mt-1 font-mono text-xl font-bold tabular-nums text-slate-700 sm:text-2xl dark:text-slate-300"
+            >
+              0
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+              Time
+            </dt>
+            <dd
+              id="results-time"
+              class="mt-1 font-mono text-xl font-bold tabular-nums text-slate-950 sm:text-2xl dark:text-slate-50"
+            >
+              0:00
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="font-display text-lg font-semibold text-slate-950 sm:text-xl dark:text-slate-50">
+            Answer Key &amp; Explanations
+          </h2>
+          <div
+            id="review-filters"
+            class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+            role="tablist"
+            aria-label="Filter answer review"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-review-filter="all"
+              class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-blue-600 bg-blue-50 px-3.5 text-xs font-semibold text-blue-700 sm:min-h-[36px] sm:rounded-lg dark:border-blue-400 dark:bg-blue-950/40 dark:text-blue-300 whitespace-nowrap"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-review-filter="wrong"
+              class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 sm:min-h-[36px] sm:rounded-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 whitespace-nowrap"
+            >
+              Wrong
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-review-filter="skipped"
+              class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 sm:min-h-[36px] sm:rounded-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 whitespace-nowrap"
+            >
+              Skipped
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-review-filter="correct"
+              class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 sm:min-h-[36px] sm:rounded-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 whitespace-nowrap"
+            >
+              Correct
+            </button>
+          </div>
+        </div>
+
+        <p
+          id="review-empty"
+          class="hidden rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center text-sm text-slate-500 sm:rounded-xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+        >
+          No questions in this filter.
+        </p>
+        <div id="review-list" class="space-y-3 sm:space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    type="application/json"
+    id="mock-question-bank"
+    set:html={safeBankJson}
+  />
+
+  <script is:inline>
+    (function () {
+      var BEST_SCORES_KEY = 'pharmanotes-mock-best';
+      var OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+      var bankEl = document.getElementById('mock-question-bank');
+      if (!bankEl) return;
+
+      var bank;
+      try {
+        bank = JSON.parse(bankEl.textContent || '{}');
+      } catch (e) {
+        return;
+      }
+
+      var subjects = Array.isArray(bank.subjects) ? bank.subjects : [];
+      var marksPerQuestion =
+        bank.meta && typeof bank.meta.marksPerQuestion === 'number'
+          ? bank.meta.marksPerQuestion
+          : 1;
+      var secondsPerQuestion =
+        bank.meta && typeof bank.meta.secondsPerQuestion === 'number'
+          ? bank.meta.secondsPerQuestion
+          : 30;
+
+      // Setup DOM
+      var mainEl = document.getElementById('mock-main');
+      var setupSection = document.getElementById('mock-setup');
+      var quizSection = document.getElementById('mock-quiz');
+      var resultsSection = document.getElementById('mock-results');
+      var subjectButtons = document.querySelectorAll('[data-subject-id]');
+      var markButtons = document.querySelectorAll('[data-marks]');
+      var shuffleToggle = document.getElementById('shuffle-toggle');
+      var summarySubjectEl = document.getElementById('setup-summary-subject');
+      var summaryMarksEl = document.getElementById('setup-summary-marks');
+      var setupErrorEl = document.getElementById('setup-error');
+      var startBtn = document.getElementById('start-test-btn');
+
+      // Quiz DOM
+      var quizSubjectLabel = document.getElementById('quiz-subject-label');
+      var quizProgressText = document.getElementById('quiz-progress-text');
+      var quizAnsweredText = document.getElementById('quiz-answered-text');
+      var quizProgressBar = document.getElementById('quiz-progress-bar');
+      var quizTimerWrap = document.getElementById('quiz-timer');
+      var quizTimerValue = document.getElementById('quiz-timer-value');
+      var quizExitBtn = document.getElementById('quiz-exit-btn');
+      var quizExitBtnDesktop = document.getElementById('quiz-exit-btn-desktop');
+      var exitConfirmBar = document.getElementById('exit-confirm-bar');
+      var confirmExitYes = document.getElementById('confirm-exit-yes');
+      var confirmExitCancel = document.getElementById('confirm-exit-cancel');
+      var questionKicker = document.getElementById('question-kicker');
+      var questionSubjectMeta = document.getElementById('question-subject-meta');
+      var questionText = document.getElementById('question-text');
+      var optionsContainer = document.getElementById('options-container');
+      var paletteDesktop = document.getElementById('question-palette');
+      var paletteMobile = document.getElementById('question-palette-mobile');
+      var paletteSheet = document.getElementById('palette-sheet');
+      var paletteBackdrop = document.getElementById('palette-sheet-backdrop');
+      var openPaletteBtn = document.getElementById('open-palette-btn');
+      var closePaletteBtn = document.getElementById('close-palette-btn');
+      var mobilePaletteCount = document.getElementById('mobile-palette-count');
+      var sheetAnsweredSummary = document.getElementById('sheet-answered-summary');
+      var submitFromSheetBtn = document.getElementById('submit-from-sheet-btn');
+      var prevBtn = document.getElementById('prev-question-btn');
+      var nextBtn = document.getElementById('next-question-btn');
+      var prevBtnMobile = document.getElementById('prev-question-btn-mobile');
+      var nextOrSubmitMobile = document.getElementById('next-or-submit-mobile');
+      var clearChoiceBtn = document.getElementById('clear-choice-btn');
+      var clearChoiceBtnMobile = document.getElementById('clear-choice-btn-mobile');
+      var submitInlineMobile = document.getElementById('submit-inline-mobile');
+      var submitBtn = document.getElementById('submit-test-btn');
+      var confirmBar = document.getElementById('submit-confirm-bar');
+      var confirmText = document.getElementById('submit-confirm-text');
+      var confirmYes = document.getElementById('confirm-submit-yes');
+      var confirmCancel = document.getElementById('confirm-submit-cancel');
+
+      // Results DOM
+      var resultsStatusBadge = document.getElementById('results-status-badge');
+      var resultsScore = document.getElementById('results-score');
+      var resultsTotal = document.getElementById('results-total');
+      var resultsSubtitle = document.getElementById('results-subtitle');
+      var resultsCorrect = document.getElementById('results-correct');
+      var resultsWrong = document.getElementById('results-wrong');
+      var resultsSkipped = document.getElementById('results-skipped');
+      var resultsTime = document.getElementById('results-time');
+      var reviewList = document.getElementById('review-list');
+      var reviewEmpty = document.getElementById('review-empty');
+      var reviewFilterBtns = document.querySelectorAll('[data-review-filter]');
+      var retakeBtn = document.getElementById('retake-test-btn');
+      var changeSubjectBtn = document.getElementById('change-subject-btn');
+
+      // State
+      var selectedSubjectId = 'all';
+      var selectedMarks = 10;
+      var activeQuestions = [];
+      var userAnswers = [];
+      var currentIndex = 0;
+      var timerInterval = null;
+      var totalSeconds = 300;
+      var remainingSeconds = 300;
+      var startedAt = 0;
+      var activeReviewFilter = 'all';
+
+      function loadBestScores() {
+        try {
+          var raw = localStorage.getItem(BEST_SCORES_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveBestScore(key, score, total) {
+        try {
+          var all = loadBestScores();
+          var pct = total > 0 ? Math.round((score / total) * 100) : 0;
+          var prev = all[key];
+          if (!prev || pct > prev.pct || (pct === prev.pct && total > prev.total)) {
+            all[key] = { score: score, total: total, pct: pct };
+            localStorage.setItem(BEST_SCORES_KEY, JSON.stringify(all));
+          }
+        } catch (e) {}
+      }
+
+      function renderBestScores() {
+        var all = loadBestScores();
+        document.querySelectorAll('[data-best-for]').forEach(function (el) {
+          var id = el.getAttribute('data-best-for');
+          var entry = all[id];
+          if (entry && typeof entry.score === 'number') {
+            el.textContent =
+              'Best: ' + entry.score + '/' + entry.total + ' (' + entry.pct + '%)';
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+      }
+
+      function getSubjectName(id) {
+        if (id === 'all') return 'All Subjects (Mixed)';
+        var found = subjects.find(function (s) {
+          return s.id === id;
+        });
+        return found ? found.name : 'All Subjects (Mixed)';
+      }
+
+      function shuffle(list) {
+        var copy = list.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var safe = Math.max(0, Math.floor(sec));
+        var m = Math.floor(safe / 60);
+        var s = safe % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function formatDurationLabel(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        if (s === 0) return m + ' min';
+        return m + 'm ' + s + 's';
+      }
+
+      function setSubjectRowActive(btn, active) {
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.classList.toggle('bg-blue-50/70', active);
+        btn.classList.toggle('dark:bg-blue-950/30', active);
+        btn.classList.toggle('sm:border-blue-600', active);
+        btn.classList.toggle('dark:sm:border-blue-400', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-slate-900', !active);
+        btn.classList.toggle('sm:border-slate-200', !active);
+        btn.classList.toggle('dark:sm:border-slate-800', !active);
+
+        var dot = btn.querySelector('[data-radio-dot]');
+        if (dot) {
+          dot.classList.toggle('border-blue-600', active);
+          dot.classList.toggle('bg-blue-600', active);
+          dot.classList.toggle('dark:border-blue-400', active);
+          dot.classList.toggle('dark:bg-blue-400', active);
+          dot.classList.toggle('border-slate-300', !active);
+          dot.classList.toggle('bg-transparent', !active);
+          dot.classList.toggle('dark:border-slate-600', !active);
+          var inner = dot.firstElementChild;
+          if (inner) {
+            inner.classList.toggle('hidden', !active);
+          }
+        }
+      }
+
+      function setMarkCardActive(btn, active) {
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.classList.toggle('border-blue-600', active);
+        btn.classList.toggle('bg-blue-50/70', active);
+        btn.classList.toggle('dark:border-blue-400', active);
+        btn.classList.toggle('dark:bg-blue-950/30', active);
+        btn.classList.toggle('border-slate-200', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:border-slate-800', !active);
+        btn.classList.toggle('dark:bg-slate-900', !active);
+      }
+
+      function updateSetupUI() {
+        subjectButtons.forEach(function (btn) {
+          setSubjectRowActive(
+            btn,
+            btn.getAttribute('data-subject-id') === selectedSubjectId
+          );
+        });
+        markButtons.forEach(function (btn) {
+          setMarkCardActive(
+            btn,
+            Number(btn.getAttribute('data-marks')) === selectedMarks
+          );
+        });
+        if (summarySubjectEl) {
+          summarySubjectEl.textContent = getSubjectName(selectedSubjectId);
+        }
+        if (summaryMarksEl) {
+          summaryMarksEl.textContent =
+            selectedMarks * marksPerQuestion +
+            ' marks · ' +
+            formatDurationLabel(selectedMarks * secondsPerQuestion);
+        }
+        if (setupErrorEl) {
+          setupErrorEl.classList.add('hidden');
+          setupErrorEl.textContent = '';
+        }
+      }
+
+      function closePaletteSheet() {
+        if (paletteSheet) paletteSheet.classList.add('hidden');
+        if (paletteSheet) paletteSheet.classList.remove('flex');
+        if (paletteBackdrop) paletteBackdrop.classList.add('hidden');
+        if (openPaletteBtn) openPaletteBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function openPaletteSheet() {
+        if (paletteSheet) {
+          paletteSheet.classList.remove('hidden');
+          paletteSheet.classList.add('flex');
+        }
+        if (paletteBackdrop) paletteBackdrop.classList.remove('hidden');
+        if (openPaletteBtn) openPaletteBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function showView(view) {
+        var inQuiz = view === 'quiz';
+        closePaletteSheet();
+        if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+        if (confirmBar) confirmBar.classList.add('hidden');
+        if (setupSection) setupSection.classList.toggle('hidden', view !== 'setup');
+        if (quizSection) quizSection.classList.toggle('hidden', !inQuiz);
+        if (resultsSection)
+          resultsSection.classList.toggle('hidden', view !== 'results');
+        document.body.classList.toggle('mock-quiz-active', inQuiz);
+        if (mainEl) {
+          mainEl.classList.toggle('pt-0', inQuiz);
+          mainEl.classList.toggle('md:pt-10', inQuiz);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        remainingSeconds = totalSeconds;
+        startedAt = Date.now();
+        updateTimerUI();
+        timerInterval = setInterval(function () {
+          remainingSeconds -= 1;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            stopTimer();
+            finishTest();
+          }
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        if (quizTimerValue) {
+          quizTimerValue.textContent = formatTime(remainingSeconds);
+        }
+        if (quizTimerWrap) {
+          var critical = remainingSeconds <= 20;
+          var low = remainingSeconds <= 60 && !critical;
+          quizTimerWrap.classList.toggle('bg-rose-50', critical);
+          quizTimerWrap.classList.toggle('text-rose-700', critical);
+          quizTimerWrap.classList.toggle('dark:bg-rose-950/50', critical);
+          quizTimerWrap.classList.toggle('dark:text-rose-300', critical);
+
+          quizTimerWrap.classList.toggle('bg-amber-50', low);
+          quizTimerWrap.classList.toggle('text-amber-800', low);
+          quizTimerWrap.classList.toggle('dark:bg-amber-950/50', low);
+          quizTimerWrap.classList.toggle('dark:text-amber-300', low);
+
+          quizTimerWrap.classList.toggle('bg-slate-100', !low && !critical);
+          quizTimerWrap.classList.toggle('text-slate-900', !low && !critical);
+          quizTimerWrap.classList.toggle('dark:bg-slate-800/80', !low && !critical);
+          quizTimerWrap.classList.toggle('dark:text-slate-100', !low && !critical);
+        }
+      }
+
+      function buildQuestionPool() {
+        var pool = [];
+        subjects.forEach(function (subj) {
+          if (selectedSubjectId !== 'all' && subj.id !== selectedSubjectId) {
+            return;
+          }
+          (subj.questions || []).forEach(function (q) {
+            if (
+              q &&
+              typeof q.question === 'string' &&
+              Array.isArray(q.options) &&
+              q.options.length >= 2 &&
+              typeof q.answer === 'number'
+            ) {
+              pool.push({
+                id: q.id || '',
+                subjectName: subj.name,
+                question: q.question,
+                options: q.options,
+                answer: q.answer,
+                explanation: q.explanation || '',
+              });
+            }
+          });
+        });
+
+        var shouldShuffle = shuffleToggle ? shuffleToggle.checked : true;
+        if (shouldShuffle) {
+          pool = shuffle(pool);
+        }
+        return pool.slice(0, selectedMarks);
+      }
+
+      function startTest() {
+        var pool = buildQuestionPool();
+        if (pool.length === 0) {
+          if (setupErrorEl) {
+            setupErrorEl.textContent =
+              'No questions found for this subject in mock-questions.json.';
+            setupErrorEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        activeQuestions = pool;
+        userAnswers = new Array(pool.length).fill(null);
+        currentIndex = 0;
+        totalSeconds = pool.length * secondsPerQuestion;
+
+        if (quizSubjectLabel) {
+          quizSubjectLabel.textContent = getSubjectName(selectedSubjectId);
+        }
+
+        showView('quiz');
+        renderPalettes();
+        renderQuestion();
+        startTimer();
+      }
+
+      function fillPaletteContainer(container, closeOnPick) {
+        if (!container) return;
+        container.textContent = '';
+        activeQuestions.forEach(function (_q, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(idx + 1);
+          var answered = userAnswers[idx] !== null;
+          var current = idx === currentIndex;
+          btn.setAttribute(
+            'aria-label',
+            'Question ' +
+              (idx + 1) +
+              (answered ? ' (answered)' : ' (not answered)')
+          );
+          btn.className =
+            'inline-flex min-h-[46px] items-center justify-center rounded-xl border font-mono text-xs font-semibold tabular-nums transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ';
+          if (answered) {
+            btn.className +=
+              'border-blue-600 bg-blue-600 text-white dark:border-blue-500 dark:bg-blue-500 ';
+          } else {
+            btn.className +=
+              'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 ';
+          }
+          if (current) {
+            btn.className +=
+              'ring-2 ring-blue-600/50 ring-offset-1 dark:ring-blue-400/60 dark:ring-offset-slate-900';
+          }
+          btn.addEventListener('click', function () {
+            currentIndex = idx;
+            if (confirmBar) confirmBar.classList.add('hidden');
+            if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+            renderQuestion();
+            renderPalettes();
+            if (closeOnPick) {
+              closePaletteSheet();
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderPalettes() {
+        fillPaletteContainer(paletteDesktop, false);
+        fillPaletteContainer(paletteMobile, true);
+      }
+
+      function renderQuestion() {
+        var q = activeQuestions[currentIndex];
+        if (!q) return;
+
+        var total = activeQuestions.length;
+        var isFirst = currentIndex === 0;
+        var isLast = currentIndex === total - 1;
+        var answeredCount = userAnswers.filter(function (a) {
+          return a !== null;
+        }).length;
+
+        if (quizProgressText) {
+          quizProgressText.textContent = 'Q' + (currentIndex + 1) + ' of ' + total;
+        }
+        if (quizAnsweredText) {
+          quizAnsweredText.textContent = answeredCount + ' answered';
+        }
+        if (mobilePaletteCount) {
+          mobilePaletteCount.textContent = answeredCount + '/' + total;
+        }
+        if (sheetAnsweredSummary) {
+          sheetAnsweredSummary.textContent =
+            answeredCount + ' of ' + total + ' answered';
+        }
+        if (quizProgressBar) {
+          quizProgressBar.style.transform =
+            'scaleX(' + (currentIndex + 1) / total + ')';
+        }
+        if (questionKicker) {
+          questionKicker.textContent =
+            'Q' +
+            String(currentIndex + 1).padStart(2, '0') +
+            ' · ' +
+            marksPerQuestion +
+            (marksPerQuestion === 1 ? ' mark' : ' marks');
+        }
+        if (questionSubjectMeta) {
+          questionSubjectMeta.textContent = q.subjectName;
+        }
+        if (questionText) {
+          questionText.textContent = q.question;
+        }
+
+        if (optionsContainer) {
+          optionsContainer.textContent = '';
+          q.options.forEach(function (optText, optIdx) {
+            var isSelected = userAnswers[currentIndex] === optIdx;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            btn.className =
+              'flex min-h-[56px] w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-[15px] leading-snug transition-all active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:items-start sm:py-4 sm:text-base ';
+            if (isSelected) {
+              btn.className +=
+                'border-blue-600 bg-blue-50/85 text-slate-950 dark:border-blue-400 dark:bg-blue-950/35 dark:text-slate-50';
+            } else {
+              btn.className +=
+                'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800/40';
+            }
+
+            var letter = document.createElement('span');
+            letter.className =
+              'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold ';
+            letter.className += isSelected
+              ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-400 dark:bg-blue-500'
+              : 'border-slate-300 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400';
+            letter.textContent = OPTION_LETTERS[optIdx] || String(optIdx + 1);
+
+            var label = document.createElement('span');
+            label.className = 'flex-1';
+            label.textContent = optText;
+
+            btn.appendChild(letter);
+            btn.appendChild(label);
+            btn.addEventListener('click', function () {
+              userAnswers[currentIndex] = optIdx;
+              if (confirmBar) confirmBar.classList.add('hidden');
+              renderQuestion();
+              renderPalettes();
+            });
+            optionsContainer.appendChild(btn);
+          });
+        }
+
+        if (prevBtn) prevBtn.disabled = isFirst;
+        if (prevBtnMobile) prevBtnMobile.disabled = isFirst;
+        if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+        if (nextOrSubmitMobile) {
+          nextOrSubmitMobile.textContent = isLast ? 'Submit Test' : 'Next Question';
+        }
+        var hasChoice = userAnswers[currentIndex] !== null;
+        if (clearChoiceBtn) clearChoiceBtn.disabled = !hasChoice;
+        if (clearChoiceBtnMobile) clearChoiceBtnMobile.disabled = !hasChoice;
+      }
+
+      function requestExit() {
+        closePaletteSheet();
+        if (confirmBar) confirmBar.classList.add('hidden');
+        if (exitConfirmBar) {
+          exitConfirmBar.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      function requestSubmit() {
+        closePaletteSheet();
+        if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+        var unanswered = userAnswers.filter(function (a) {
+          return a === null;
+        }).length;
+        if (unanswered > 0 && confirmBar && confirmText) {
+          confirmText.textContent =
+            'You have ' +
+            unanswered +
+            ' unanswered ' +
+            (unanswered === 1 ? 'question' : 'questions') +
+            '. Unanswered questions receive 0 marks.';
+          confirmBar.classList.remove('hidden');
+          confirmBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        finishTest();
+      }
+
+      function finishTest() {
+        stopTimer();
+        var elapsedSec = Math.min(
+          totalSeconds,
+          Math.max(1, Math.round((Date.now() - startedAt) / 1000))
+        );
+
+        var correct = 0;
+        var wrong = 0;
+        var skipped = 0;
+
+        activeQuestions.forEach(function (q, idx) {
+          var chosen = userAnswers[idx];
+          if (chosen === null) {
+            skipped += 1;
+          } else if (chosen === q.answer) {
+            correct += 1;
+          } else {
+            wrong += 1;
+          }
+        });
+
+        var totalMarks = activeQuestions.length * marksPerQuestion;
+        var score = correct * marksPerQuestion;
+        var pct = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0;
+        var passed = pct >= 50;
+
+        saveBestScore(selectedSubjectId, score, totalMarks);
+        renderBestScores();
+
+        if (resultsStatusBadge) {
+          resultsStatusBadge.textContent = passed
+            ? 'Passed · ' + pct + '%'
+            : 'Needs Practice · ' + pct + '%';
+          resultsStatusBadge.className =
+            'inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase ' +
+            (passed
+              ? 'text-emerald-700 dark:text-emerald-400'
+              : 'text-amber-700 dark:text-amber-400');
+        }
+        if (resultsScore) resultsScore.textContent = String(score);
+        if (resultsTotal) resultsTotal.textContent = String(totalMarks);
+        if (resultsSubtitle) {
+          resultsSubtitle.textContent =
+            getSubjectName(selectedSubjectId) +
+            ' · ' +
+            marksPerQuestion +
+            ' mark & ' +
+            secondsPerQuestion +
+            ' sec / Q';
+        }
+        if (resultsCorrect) resultsCorrect.textContent = String(correct);
+        if (resultsWrong) resultsWrong.textContent = String(wrong);
+        if (resultsSkipped) resultsSkipped.textContent = String(skipped);
+        if (resultsTime) resultsTime.textContent = formatTime(elapsedSec);
+
+        // Update filter tab counts
+        var counts = {
+          all: activeQuestions.length,
+          wrong: wrong,
+          skipped: skipped,
+          correct: correct,
+        };
+        var labels = {
+          all: 'All',
+          wrong: 'Wrong',
+          skipped: 'Skipped',
+          correct: 'Correct',
+        };
+        reviewFilterBtns.forEach(function (btn) {
+          var key = btn.getAttribute('data-review-filter') || 'all';
+          btn.textContent = labels[key] + ' (' + counts[key] + ')';
+        });
+
+        activeReviewFilter = 'all';
+        updateReviewFilterUI();
+        renderReview();
+        showView('results');
+      }
+
+      function updateReviewFilterUI() {
+        reviewFilterBtns.forEach(function (btn) {
+          var active =
+            (btn.getAttribute('data-review-filter') || 'all') ===
+            activeReviewFilter;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.classList.toggle('border-blue-600', active);
+          btn.classList.toggle('bg-blue-50', active);
+          btn.classList.toggle('text-blue-700', active);
+          btn.classList.toggle('dark:border-blue-400', active);
+          btn.classList.toggle('dark:bg-blue-950/40', active);
+          btn.classList.toggle('dark:text-blue-300', active);
+          btn.classList.toggle('border-slate-200', !active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-slate-700', !active);
+          btn.classList.toggle('dark:border-slate-800', !active);
+          btn.classList.toggle('dark:bg-slate-900', !active);
+          btn.classList.toggle('dark:text-slate-300', !active);
+        });
+      }
+
+      function renderReview() {
+        if (!reviewList) return;
+        reviewList.textContent = '';
+        var shown = 0;
+
+        activeQuestions.forEach(function (q, idx) {
+          var chosen = userAnswers[idx];
+          var isCorrect = chosen === q.answer;
+          var isSkipped = chosen === null;
+          var statusKey = isCorrect ? 'correct' : isSkipped ? 'skipped' : 'wrong';
+
+          if (activeReviewFilter !== 'all' && activeReviewFilter !== statusKey) {
+            return;
+          }
+          shown += 1;
+
+          var card = document.createElement('article');
+          card.className =
+            'rounded-2xl border border-slate-200 bg-white p-4 sm:rounded-xl sm:p-6 dark:border-slate-800 dark:bg-slate-900';
+
+          var metaRow = document.createElement('div');
+          metaRow.className =
+            'flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums';
+
+          var leftMeta = document.createElement('span');
+          leftMeta.className = 'font-mono text-slate-500 dark:text-slate-400';
+          leftMeta.textContent =
+            'Q' + String(idx + 1).padStart(2, '0') + ' · ' + q.subjectName;
+
+          var status = document.createElement('span');
+          if (isCorrect) {
+            status.className =
+              'font-semibold text-emerald-700 dark:text-emerald-400';
+            status.textContent = 'Correct (+1)';
+          } else if (isSkipped) {
+            status.className =
+              'font-semibold text-slate-500 dark:text-slate-400';
+            status.textContent = 'Skipped (0)';
+          } else {
+            status.className =
+              'font-semibold text-rose-700 dark:text-rose-400';
+            status.textContent = 'Wrong (0)';
+          }
+
+          metaRow.appendChild(leftMeta);
+          metaRow.appendChild(status);
+          card.appendChild(metaRow);
+
+          var qHeading = document.createElement('h3');
+          qHeading.className =
+            'mt-2 font-display text-[15px] font-semibold leading-snug text-slate-950 sm:text-lg dark:text-slate-50';
+          qHeading.textContent = q.question;
+          card.appendChild(qHeading);
+
+          var optsWrap = document.createElement('ul');
+          optsWrap.className = 'mt-3.5 space-y-2';
+
+          q.options.forEach(function (optText, optIdx) {
+            var li = document.createElement('li');
+            var isRightOpt = optIdx === q.answer;
+            var isUserWrong = optIdx === chosen && !isRightOpt;
+
+            li.className =
+              'flex flex-col gap-1 rounded-xl border px-3.5 py-2.5 text-sm sm:flex-row sm:items-start sm:justify-between sm:gap-3 sm:rounded-lg ';
+            if (isRightOpt) {
+              li.className +=
+                'border-emerald-300 bg-emerald-50/70 text-emerald-950 dark:border-emerald-700/60 dark:bg-emerald-950/30 dark:text-emerald-100';
+            } else if (isUserWrong) {
+              li.className +=
+                'border-rose-300 bg-rose-50/70 text-rose-950 dark:border-rose-700/60 dark:bg-rose-950/30 dark:text-rose-100';
+            } else {
+              li.className +=
+                'border-slate-100 bg-slate-50/50 text-slate-600 dark:border-slate-800/80 dark:bg-slate-950/30 dark:text-slate-400';
+            }
+
+            var textSpan = document.createElement('span');
+            textSpan.textContent =
+              (OPTION_LETTERS[optIdx] || String(optIdx + 1)) + '. ' + optText;
+            li.appendChild(textSpan);
+
+            if (isRightOpt) {
+              var tagRight = document.createElement('span');
+              tagRight.className =
+                'shrink-0 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400';
+              tagRight.textContent =
+                optIdx === chosen ? 'Your answer' : 'Correct answer';
+              li.appendChild(tagRight);
+            } else if (isUserWrong) {
+              var tagWrong = document.createElement('span');
+              tagWrong.className =
+                'shrink-0 font-mono text-[11px] font-semibold text-rose-700 dark:text-rose-400';
+              tagWrong.textContent = 'Your answer';
+              li.appendChild(tagWrong);
+            }
+
+            optsWrap.appendChild(li);
+          });
+
+          card.appendChild(optsWrap);
+
+          if (q.explanation) {
+            var exp = document.createElement('p');
+            exp.className =
+              'mt-3.5 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600 sm:text-sm dark:border-slate-800 dark:text-slate-400';
+            var strong = document.createElement('strong');
+            strong.className =
+              'font-semibold text-slate-900 dark:text-slate-100';
+            strong.textContent = 'Explanation: ';
+            exp.appendChild(strong);
+            exp.appendChild(document.createTextNode(q.explanation));
+            card.appendChild(exp);
+          }
+
+          reviewList.appendChild(card);
+        });
+
+        if (reviewEmpty) {
+          reviewEmpty.classList.toggle('hidden', shown > 0);
+        }
+      }
+
+      function goPrev() {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          if (confirmBar) confirmBar.classList.add('hidden');
+          if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+          renderQuestion();
+          renderPalettes();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      function goNext() {
+        if (currentIndex < activeQuestions.length - 1) {
+          currentIndex += 1;
+          if (confirmBar) confirmBar.classList.add('hidden');
+          if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+          renderQuestion();
+          renderPalettes();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      function clearCurrentChoice() {
+        userAnswers[currentIndex] = null;
+        renderQuestion();
+        renderPalettes();
+      }
+
+      // Wire events
+      subjectButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSubjectId = btn.getAttribute('data-subject-id') || 'all';
+          updateSetupUI();
+        });
+      });
+
+      markButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedMarks = Number(btn.getAttribute('data-marks')) || 10;
+          updateSetupUI();
+        });
+      });
+
+      reviewFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeReviewFilter = btn.getAttribute('data-review-filter') || 'all';
+          updateReviewFilterUI();
+          renderReview();
+        });
+      });
+
+      if (startBtn) startBtn.addEventListener('click', startTest);
+      if (prevBtn) prevBtn.addEventListener('click', goPrev);
+      if (prevBtnMobile) prevBtnMobile.addEventListener('click', goPrev);
+      if (nextBtn) nextBtn.addEventListener('click', goNext);
+      if (nextOrSubmitMobile) {
+        nextOrSubmitMobile.addEventListener('click', function () {
+          if (currentIndex >= activeQuestions.length - 1) {
+            requestSubmit();
+          } else {
+            goNext();
+          }
+        });
+      }
+
+      if (clearChoiceBtn)
+        clearChoiceBtn.addEventListener('click', clearCurrentChoice);
+      if (clearChoiceBtnMobile)
+        clearChoiceBtnMobile.addEventListener('click', clearCurrentChoice);
+
+      if (submitBtn) submitBtn.addEventListener('click', requestSubmit);
+      if (submitInlineMobile)
+        submitInlineMobile.addEventListener('click', requestSubmit);
+      if (submitFromSheetBtn)
+        submitFromSheetBtn.addEventListener('click', requestSubmit);
+      if (confirmYes) confirmYes.addEventListener('click', finishTest);
+      if (confirmCancel) {
+        confirmCancel.addEventListener('click', function () {
+          if (confirmBar) confirmBar.classList.add('hidden');
+        });
+      }
+
+      if (quizExitBtn) quizExitBtn.addEventListener('click', requestExit);
+      if (quizExitBtnDesktop)
+        quizExitBtnDesktop.addEventListener('click', requestExit);
+      if (confirmExitYes) {
+        confirmExitYes.addEventListener('click', function () {
+          stopTimer();
+          showView('setup');
+        });
+      }
+      if (confirmExitCancel) {
+        confirmExitCancel.addEventListener('click', function () {
+          if (exitConfirmBar) exitConfirmBar.classList.add('hidden');
+        });
+      }
+
+      if (openPaletteBtn)
+        openPaletteBtn.addEventListener('click', openPaletteSheet);
+      if (closePaletteBtn)
+        closePaletteBtn.addEventListener('click', closePaletteSheet);
+      if (paletteBackdrop)
+        paletteBackdrop.addEventListener('click', closePaletteSheet);
+
+      if (retakeBtn) retakeBtn.addEventListener('click', startTest);
+      if (changeSubjectBtn) {
+        changeSubjectBtn.addEventListener('click', function () {
+          showView('setup');
+        });
+      }
+
+      window.addEventListener('pagehide', function () {
+        stopTimer();
+        document.body.classList.remove('mock-quiz-active');
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closePaletteSheet();
+        }
+      });
+
+      updateSetupUI();
+      renderBestScores();
+    })();
+  </script>
+</BaseLayout>
