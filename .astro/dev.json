@@ -1,18 +1,14 @@
 {
-	"pid": 16196,
+	"pid": 2232,
 	"port": 3000,
 	"url": "http://localhost:3000",
 	"urls": {
 		"local": [
 			"http://localhost:3000/"
 		],
-		"network": [
-			"http://192.168.0.198:3000/"
-		],
-		"networkInterfaceNames": [
-			"Wi-Fi"
-		]
+		"network": [],
+		"networkInterfaceNames": []
 	},
 	"background": false,
-	"startedAt": "2026-12-19T13:23:08.785Z"
+	"startedAt": "2026-12-20T13:42:15.738Z"
 }

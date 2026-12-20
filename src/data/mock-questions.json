@@ -1,745 +1,2887 @@
 {
-  "meta": {
-    "title": "D.Pharm 1st Year Demo MCQ Bank",
-    "description": "Replace questions inside each subject array with your own MCQs. Each question carries 1 mark; 'answer' is the 0-based index (0=A, 1=B, 2=C, 3=D).",
-    "marksPerQuestion": 1,
-    "secondsPerQuestion": 30
-  },
-  "subjects": [
-    {
-      "id": "pharmaceutics",
-      "name": "Pharmaceutics",
-      "code": "ER20-11T",
-      "questions": [
-        {
-          "id": "ph-01",
-          "question": "In which year was the first edition of the Indian Pharmacopoeia (IP) published?",
-          "options": ["1946", "1955", "1966", "1985"],
-          "answer": 1,
-          "explanation": "The first official edition of the Indian Pharmacopoeia was published in 1955 under the chairmanship of Dr. B. N. Ghosh."
-        },
-        {
-          "id": "ph-02",
-          "question": "Which body is currently responsible for publishing the Indian Pharmacopoeia?",
-          "options": ["Pharmacy Council of India", "Indian Pharmacopoeia Commission", "WHO", "ICMR"],
-          "answer": 1,
-          "explanation": "The Indian Pharmacopoeia Commission (IPC), Ghaziabad publishes the IP under the Ministry of Health and Family Welfare."
-        },
-        {
-          "id": "ph-03",
-          "question": "1 kilogram (kg) is equivalent to how many milligrams (mg)?",
-          "options": ["1,000 mg", "10,000 mg", "100,000 mg", "1,000,000 mg"],
-          "answer": 3,
-          "explanation": "1 kg = 1,000 g and 1 g = 1,000 mg, so 1 kg = 1,000 × 1,000 = 1,000,000 mg."
-        },
-        {
-          "id": "ph-04",
-          "question": "Which size-reduction mill works mainly on the principles of impact and attrition?",
-          "options": ["Roller mill", "Ball mill", "Cutter mill", "Colloid mill"],
-          "answer": 1,
-          "explanation": "A ball mill reduces particle size through both impact (falling balls) and attrition (sliding/rolling motion)."
-        },
-        {
-          "id": "ph-05",
-          "question": "A fluid-energy mill (jet mill) is best suited for reducing particles to what size range?",
-          "options": ["Coarse granules", "100–500 µm", "Ultra-fine powders (1–20 µm)", "Pellets"],
-          "answer": 2,
-          "explanation": "Fluid-energy mills use high-velocity gas jets to produce ultra-fine micronized powders without heat damage."
-        },
-        {
-          "id": "ph-06",
-          "question": "What does '1% w/v' solution represent?",
-          "options": ["1 g of solute in 100 g of solution", "1 g of solute in 100 mL of solution", "1 mL of solute in 100 mL of solution", "1 mL of solute in 100 g of solution"],
-          "answer": 1,
-          "explanation": "Weight-in-volume (w/v) expresses grams of solute dissolved in 100 mL of finished solution."
-        },
-        {
-          "id": "ph-07",
-          "question": "Which equipment is commonly used for dry blending of free-flowing powders in a tumbling motion?",
-          "options": ["Silverson mixer", "Double-cone blender", "Triple roller mill", "Planetary mixer"],
-          "answer": 1,
-          "explanation": "Tumbler mixers such as double-cone and V-blenders mix dry, free-flowing powders gently."
-        },
-        {
-          "id": "ph-08",
-          "question": "Which filter medium is used for sterilizing heat-labile injectable solutions?",
-          "options": ["Whatman No. 1 paper", "0.22 µm membrane filter", "Muslin cloth", "Cotton wool"],
-          "answer": 1,
-          "explanation": "A 0.22 µm membrane filter retains bacteria and is the standard for cold sterilization of thermolabile solutions."
-        },
-        {
-          "id": "ph-09",
-          "question": "What is the standard disintegration time limit for uncoated compressed tablets as per IP?",
-          "options": ["5 minutes", "15 minutes", "30 minutes", "60 minutes"],
-          "answer": 1,
-          "explanation": "According to IP, uncoated tablets must disintegrate within 15 minutes in water at 37 ± 2°C."
-        },
-        {
-          "id": "ph-10",
-          "question": "Which tablet defect occurs when the upper or lower segment separates horizontally from the main body?",
-          "options": ["Mottling", "Capping", "Sticking", "Picking"],
-          "answer": 1,
-          "explanation": "Capping is the partial or complete separation of the top or bottom crown of a tablet."
-        },
-        {
-          "id": "ph-11",
-          "question": "Hard gelatin capsule shells are primarily composed of gelatin, water, and which additive?",
-          "options": ["Liquid paraffin", "Colorants and preservatives", "Beeswax", "Magnesium stearate"],
-          "answer": 1,
-          "explanation": "Hard gelatin capsules contain gelatin, water (12–16%), colorants, opacifiers (TiO2), and preservatives."
-        },
-        {
-          "id": "ph-12",
-          "question": "Which capsule size has the largest filling capacity?",
-          "options": ["000", "0", "2", "5"],
-          "answer": 0,
-          "explanation": "Hard gelatin capsule numbering runs inversely: size 000 is the largest (~1.37 mL) and size 5 is the smallest."
-        },
-        {
-          "id": "ph-13",
-          "question": "Standard moist-heat sterilization in an autoclave operates at which condition?",
-          "options": ["100°C for 10 min", "121°C at 15 psi for 15–20 min", "160°C for 2 hours", "70°C for 30 min"],
-          "answer": 1,
-          "explanation": "Saturated steam at 121°C and 15 psi for 15–20 minutes effectively destroys vegetative cells and spores."
-        },
-        {
-          "id": "ph-14",
-          "question": "Which type of glass is preferred for packing parenteral (injectable) preparations due to high hydrolytic resistance?",
-          "options": ["Type I (Borosilicate)", "Type III (Soda-lime)", "Type IV (General purpose)", "Amber flint glass only"],
-          "answer": 0,
-          "explanation": "Type I borosilicate glass has superior chemical and thermal resistance, making it ideal for parenterals."
-        },
-        {
-          "id": "ph-15",
-          "question": "Enteric-coated tablets are designed to release the drug primarily in which part of the body?",
-          "options": ["Mouth", "Stomach", "Small intestine", "Esophagus"],
-          "answer": 2,
-          "explanation": "Enteric coatings resist gastric acid and dissolve at the higher pH of the small intestine."
-        },
-        {
-          "id": "ph-16",
-          "question": "Which excipient is added to tablets to reduce friction between the die wall and tablet edges during ejection?",
-          "options": ["Binder", "Disintegrant", "Lubricant", "Diluent"],
-          "answer": 2,
-          "explanation": "Lubricants such as magnesium stearate minimize die-wall friction and prevent sticking."
-        },
-        {
-          "id": "ph-17",
-          "question": "Which dosage form is a biphasic liquid preparation containing an immiscible liquid dispersed in another?",
-          "options": ["Syrup", "Elixir", "Emulsion", "Tincture"],
-          "answer": 2,
-          "explanation": "An emulsion consists of two immiscible liquids (oil and water) stabilized by an emulsifying agent."
-        },
-        {
-          "id": "ph-18",
-          "question": "What is the concentration of sucrose in Simple Syrup IP?",
-          "options": ["50% w/v", "66.7% w/w", "85% w/w", "25% w/v"],
-          "answer": 1,
-          "explanation": "Simple Syrup IP contains 66.7% w/w sucrose in purified water (whereas USP uses 85% w/v)."
-        },
-        {
-          "id": "ph-19",
-          "question": "Which pyrogen test uses lysate from the blood of the horseshoe crab?",
-          "options": ["Rabbit test", "LAL test", "Schick test", "Widal test"],
-          "answer": 1,
-          "explanation": "The Limulus Amebocyte Lysate (LAL) test is a sensitive in-vitro assay for bacterial endotoxins."
-        },
-        {
-          "id": "ph-20",
-          "question": "Which sieve is commonly used to grade powders during pharmaceutical manufacturing by mechanical agitation?",
-          "options": ["Ball mill", "Sieve shaker", "Homogenizer", "Cyclone separator"],
-          "answer": 1,
-          "explanation": "A standard sieve shaker separates powder particles into defined mesh fractions by mechanical vibration."
-        }
-      ]
+    "meta": {
+        "title": "D.Pharm 1st Year  MCQ Bank",
+        "description": "Replace questions inside each subject array with your own MCQs. Each question carries 1 mark; 'answer' is the 0-based index (0=A, 1=B, 2=C, 3=D).",
+        "marksPerQuestion": 1,
+        "secondsPerQuestion": 30
     },
-    {
-      "id": "pharmaceutical-chemistry",
-      "name": "Pharmaceutical Chemistry",
-      "code": "ER20-12T",
-      "questions": [
+    "subjects": [
         {
-          "id": "pc-01",
-          "question": "The IP limit test for chloride is based on the turbidity formed by the reaction with which reagent?",
-          "options": ["Barium chloride", "Silver nitrate", "Lead acetate", "Ammonium oxalate"],
-          "answer": 1,
-          "explanation": "Soluble chlorides react with silver nitrate in dilute nitric acid to form white silver chloride opalescence."
+            "id": "pharmaceutics",
+            "name": "Pharmaceutics",
+            "code": "ER20-11T",
+            "questions": [
+                {
+                    "id": "ph-01",
+                    "question": "Eighth edition Indian Pharmacopoeia was published on:",
+                    "options": [
+                        "2017",
+                        "2018",
+                        "2019",
+                        "2020"
+                    ],
+                    "answer": 1,
+                    "explanation": "The 8th edition of the Indian Pharmacopoeia (IP) was published in 2018."
+                },
+                {
+                    "id": "ph-02",
+                    "question": "Nylon is a polymer of:",
+                    "options": [
+                        "Phosphate",
+                        "Amide",
+                        "Vinyl",
+                        "Ethylene"
+                    ],
+                    "answer": 1,
+                    "explanation": "Nylon is a polyamide polymer linked by amide (-CONH-) bonds."
+                },
+                {
+                    "id": "ph-03",
+                    "question": "Source of Amaranth color is:",
+                    "options": [
+                        "Natural",
+                        "Semi synthetic",
+                        "Synthetic",
+                        "Both a & b"
+                    ],
+                    "answer": 2,
+                    "explanation": "Amaranth (FD&C Red No. 2) is a synthetic azo dye."
+                },
+                {
+                    "id": "ph-04",
+                    "question": "Ball Mill is operated in the range of critical speed:",
+                    "options": [
+                        "20-30%",
+                        "30-40%",
+                        "50-70%",
+                        "Above 70%"
+                    ],
+                    "answer": 2,
+                    "explanation": "Ball mills are typically operated at 50–70% of critical speed so balls cascade and tumble for effective size reduction."
+                },
+                {
+                    "id": "ph-05",
+                    "question": "In RO Filter, following filter is used:",
+                    "options": [
+                        "Membrane filter",
+                        "Sediment filter",
+                        "Carbon filter",
+                        "All a, b, c"
+                    ],
+                    "answer": 3,
+                    "explanation": "Reverse osmosis systems combine sediment pre-filtration, activated carbon, and a semi-permeable RO membrane."
+                },
+                {
+                    "id": "ph-06",
+                    "question": "Example of Freeze Dried product is:",
+                    "options": [
+                        "Milk powder",
+                        "Coffee powder",
+                        "Vaccine",
+                        "All a, b, c"
+                    ],
+                    "answer": 3,
+                    "explanation": "Lyophilization (freeze-drying) is used for heat-sensitive vaccines as well as instant coffee and milk products."
+                },
+                {
+                    "id": "ph-07",
+                    "question": "Example of Infusion extract is:",
+                    "options": [
+                        "Morning tea",
+                        "Morning coffee",
+                        "Starch of boiled rice",
+                        "All a, b, c"
+                    ],
+                    "answer": 0,
+                    "explanation": "Steeping tea leaves in hot water is a classic household example of an infusion."
+                },
+                {
+                    "id": "ph-08",
+                    "question": "Example of Direct Compressed Tablet is:",
+                    "options": [
+                        "Aspirin",
+                        "Paracetamol",
+                        "Antacid",
+                        "Metronidazole"
+                    ],
+                    "answer": 0,
+                    "explanation": "Direct compression is classically associated with crystalline/free-flowing actives such as aspirin (and select salts)."
+                },
+                {
+                    "id": "ph-09",
+                    "question": "Vanishing Cream is an emulsion of:",
+                    "options": [
+                        "O/W",
+                        "W/O",
+                        "W/O/W",
+                        "O/W/O"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vanishing cream is an oil-in-water (O/W) emulsion that leaves a non-greasy film after water evaporates."
+                },
+                {
+                    "id": "ph-10",
+                    "question": "Corona Vaccine is a preparation of:",
+                    "options": [
+                        "Suspension",
+                        "Emulsion",
+                        "Solution",
+                        "Lotion"
+                    ],
+                    "answer": 0,
+                    "explanation": "Adjuvanted/particulate vaccine formulations (such as inactivated or virus-like particle preparations) are dispersed suspensions."
+                },
+                {
+                    "id": "ph-11",
+                    "question": "Respule is a dosage form of:",
+                    "options": [
+                        "Liquid",
+                        "Semisolid",
+                        "Gaseous",
+                        "All a, b, c"
+                    ],
+                    "answer": 0,
+                    "explanation": "Respules are unit-dose liquid inhalation solutions or suspensions for nebulization."
+                },
+                {
+                    "id": "ph-12",
+                    "question": "Sterile means absolute free from all types of:",
+                    "options": [
+                        "Bacteria",
+                        "Virus",
+                        "Fungi",
+                        "Microbes"
+                    ],
+                    "answer": 3,
+                    "explanation": "Sterility denotes the complete absence of all viable microorganisms (vegetative and spore forms)."
+                },
+                {
+                    "id": "ph-13",
+                    "question": "Milk of Magnesia is used as __________.",
+                    "options": [
+                        "Antacid and laxative",
+                        "Local anesthetic",
+                        "Anticoagulant",
+                        "Antitussive"
+                    ],
+                    "answer": 0,
+                    "explanation": "Magnesium hydroxide suspension acts as a gastric antacid and osmotic laxative."
+                },
+                {
+                    "id": "ph-14",
+                    "question": "Use of formulations made up of numerous plants is referred to as __________.",
+                    "options": [
+                        "Polyherbalism / polyherbal formulation",
+                        "Parenteral therapy",
+                        "Radio-pharmacy",
+                        "Cryotherapy"
+                    ],
+                    "answer": 0,
+                    "explanation": "Formulations combining multiple medicinal plant extracts are called polyherbal formulations."
+                },
+                {
+                    "id": "ph-15",
+                    "question": "Standard Sieves are identified by __________.",
+                    "options": [
+                        "Mesh or sieve number",
+                        "Specific gravity",
+                        "Refractive index",
+                        "Melting point"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pharmacopoeial sieves are designated by a sieve/mesh number indicating apertures per linear inch or nominal aperture."
+                },
+                {
+                    "id": "ph-16",
+                    "question": "A double cone blender is used for mixing __________.",
+                    "options": [
+                        "Dry powders and granules",
+                        "Immiscible oils",
+                        "Sterile gases",
+                        "Thick ointments"
+                    ],
+                    "answer": 0,
+                    "explanation": "A double cone blender is a tumbling mixer used for solid powders and granules."
+                },
+                {
+                    "id": "ph-17",
+                    "question": "Enteric coated tablet releases drug in __________.",
+                    "options": [
+                        "Intestine",
+                        "Stomach",
+                        "Oral cavity",
+                        "Sublingual mucosa"
+                    ],
+                    "answer": 0,
+                    "explanation": "Enteric coatings resist gastric acid and dissolve in the higher pH environment of the intestine."
+                },
+                {
+                    "id": "ph-18",
+                    "question": "Every dosage form is a combination of drug & different kind of non-drug components called __________.",
+                    "options": [
+                        "Excipients",
+                        "Antibiotics",
+                        "Isotopes",
+                        "Toxoids"
+                    ],
+                    "answer": 0,
+                    "explanation": "Non-drug additives in a formulation—such as diluents, binders, lubricants, and preservatives—are excipients."
+                },
+                {
+                    "id": "ph-19",
+                    "question": "Tween 80 is used as a __________ type of emulgent.",
+                    "options": [
+                        "Non-ionic O/W",
+                        "Anionic W/O",
+                        "Cationic",
+                        "Amphoteric"
+                    ],
+                    "answer": 0,
+                    "explanation": "Polysorbate 80 (Tween 80) is a hydrophilic non-ionic surfactant (high HLB) favoring O/W emulsions."
+                },
+                {
+                    "id": "ph-20",
+                    "question": "The full form of HLB value is __________.",
+                    "options": [
+                        "Hydrophilic-Lipophilic Balance",
+                        "High-Level Bioavailability",
+                        "Hydrogen-Lipid Binding",
+                        "Hydration-Liberation Barrier"
+                    ],
+                    "answer": 0,
+                    "explanation": "HLB stands for Hydrophilic-Lipophilic Balance, used to classify surfactants."
+                },
+                {
+                    "id": "ph-21",
+                    "question": "IP is published officially by __________.",
+                    "options": [
+                        "Indian Pharmacopoeia Commission",
+                        "WHO Geneva",
+                        "USFDA",
+                        "ICMJE"
+                    ],
+                    "answer": 0,
+                    "explanation": "The Indian Pharmacopoeia is published by the Indian Pharmacopoeia Commission (IPC)."
+                },
+                {
+                    "id": "ph-22",
+                    "question": "Enemas are administered in __________ route.",
+                    "options": [
+                        "Rectal",
+                        "Intrathecal",
+                        "Subcutaneous",
+                        "Ophthalmic"
+                    ],
+                    "answer": 0,
+                    "explanation": "Enemas are liquid preparations introduced into the rectum for local or systemic effect."
+                },
+                {
+                    "id": "ph-23",
+                    "question": "Capsules in which powders are enclosed are made of __________.",
+                    "options": [
+                        "Gelatin",
+                        "Polyethylene",
+                        "Glass",
+                        "Stainless steel"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hard capsule shells are primarily manufactured from gelatin (or HPMC in vegetarian alternatives)."
+                },
+                {
+                    "id": "ph-24",
+                    "question": "Saccharin is an example of __________ sweetening agent.",
+                    "options": [
+                        "Artificial (synthetic)",
+                        "Natural reducing sugar",
+                        "Sugar alcohol only",
+                        "Starch hydrolysate"
+                    ],
+                    "answer": 0,
+                    "explanation": "Saccharin is a non-nutritive artificial sweetener much sweeter than sucrose."
+                },
+                {
+                    "id": "ph-25",
+                    "question": "__________ refers to the increase in solubility of insoluble drugs in water by the addition of additives other than surface active agents.",
+                    "options": [
+                        "Cosolvency",
+                        "Micellization",
+                        "Flocculation",
+                        "Creaming"
+                    ],
+                    "answer": 0,
+                    "explanation": "Adding water-miscible solvents (e.g., glycerin, ethanol, PEG) to improve solubility is cosolvency."
+                },
+                {
+                    "id": "ph-26",
+                    "question": "__________ is disfavored as a vehicle in eardrops because it would face difficulty in mixing with ear secretions.",
+                    "options": [
+                        "Fixed oil (mineral/vegetable oil)",
+                        "Purified water",
+                        "Isotonic saline",
+                        "Dilute alcohol"
+                    ],
+                    "answer": 0,
+                    "explanation": "Oily vehicles do not mix readily with aqueous ear secretions and can leave residues."
+                },
+                {
+                    "id": "ph-27",
+                    "question": "Water attack test is preferred on type-II glass to determine the amount of __________.",
+                    "options": [
+                        "Alkali leached from the inner surface",
+                        "Lead content",
+                        "UV transmittance",
+                        "Wall thickness"
+                    ],
+                    "answer": 0,
+                    "explanation": "The water attack test on treated soda-lime (Type II) glass measures extracted alkali."
+                },
+                {
+                    "id": "ph-28",
+                    "question": "Disintegrating agent is not required in the manufacture of __________ tablet.",
+                    "options": [
+                        "Chewable or lozenge (molded)",
+                        "Immediate-release uncoated",
+                        "Standard oral compressed",
+                        "Rapid-release dispersible"
+                    ],
+                    "answer": 0,
+                    "explanation": "Chewable tablets, lozenges, and sublingual/buccal tablets are not meant to disintegrate rapidly like standard tablets."
+                },
+                {
+                    "id": "ph-29",
+                    "question": "Vaginal suppositories are also called as __________.",
+                    "options": [
+                        "Pessaries",
+                        "Troches",
+                        "Cachets",
+                        "Insufflations"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vaginal suppositories are commonly termed pessaries."
+                },
+                {
+                    "id": "ph-30",
+                    "question": "Simple syrup IP contains __________ sucrose.",
+                    "options": [
+                        "66.7% w/w",
+                        "85% w/v",
+                        "10% w/w",
+                        "50% w/v"
+                    ],
+                    "answer": 0,
+                    "explanation": "Simple Syrup IP is a saturated solution containing 66.7% w/w sucrose in purified water."
+                },
+                {
+                    "id": "ph-31",
+                    "question": "Uneven color distribution on tablet surface is known as __________.",
+                    "options": [
+                        "Mottling",
+                        "Capping",
+                        "Lamination",
+                        "Picking"
+                    ],
+                    "answer": 0,
+                    "explanation": "Mottling is unequal color distribution across a tablet's surface."
+                },
+                {
+                    "id": "ph-32",
+                    "question": "Disintegration time for coated tablet is __________.",
+                    "options": [
+                        "Up to 60 minutes (IP)",
+                        "Under 1 minute",
+                        "Over 24 hours",
+                        "Not specified"
+                    ],
+                    "answer": 0,
+                    "explanation": "Per standard IP limits for film/sugar-coated tablets, disintegration is generally within 60 minutes (unless enteric)."
+                },
+                {
+                    "id": "ph-33",
+                    "question": "Very fine powder is related with sieve No. __________.",
+                    "options": [
+                        "120 (125 µm IP nominal aperture)",
+                        "10",
+                        "22",
+                        "44"
+                    ],
+                    "answer": 0,
+                    "explanation": "In pharmacopoeial grading, very fine powder passes through sieve No. 120 (nominal aperture 125 µm)."
+                },
+                {
+                    "id": "ph-34",
+                    "question": "Define powder.",
+                    "options": [
+                        "Dry, finely divided solid particles of one or more drugs",
+                        "Clear sterile parenteral solution",
+                        "Semi-solid hydrocarbon base",
+                        "Pressurized aerosol foam"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pharmaceutical powders are solid, dry, finely divided mixtures of medicaments with or without excipients."
+                },
+                {
+                    "id": "ph-35",
+                    "question": "Define primary emulsion.",
+                    "options": [
+                        "Initial concentrated emulsion formed with fixed oil, water, and gum",
+                        "Final diluted oral suspension",
+                        "Lyophilized cake before reconstitution",
+                        "Micro-encapsulated granule"
+                    ],
+                    "answer": 0,
+                    "explanation": "In the dry/wet gum method, the primary emulsion (nucleus) is the initial emulsion made with fixed oil, water, and emulsifying agent."
+                },
+                {
+                    "id": "ph-36",
+                    "question": "Father of Indian Pharmacy name is __________.",
+                    "options": [
+                        "Prof. Mahadeva Lal Schroff",
+                        "Alexander Fleming",
+                        "Louis Pasteur",
+                        "Paul Ehrlich"
+                    ],
+                    "answer": 0,
+                    "explanation": "Prof. Mahadeva Lal Schroff is widely recognized as the Father of Pharmacy Education in India."
+                },
+                {
+                    "id": "ph-37",
+                    "question": "Another name of Type-II Glass is __________.",
+                    "options": [
+                        "Treated soda-lime glass",
+                        "Borosilicate glass",
+                        "NP glass",
+                        "Fused silica"
+                    ],
+                    "answer": 0,
+                    "explanation": "Type II glass is dealkalized/treated soda-lime glass with improved hydrolytic resistance."
+                },
+                {
+                    "id": "ph-38",
+                    "question": "Full form of ABS Plastic is __________.",
+                    "options": [
+                        "Acrylonitrile Butadiene Styrene",
+                        "Amylose Butyl Silicate",
+                        "Acetyl Benzene Sulfonate",
+                        "Alkyl Butadiene Sulfate"
+                    ],
+                    "answer": 0,
+                    "explanation": "ABS is a tough thermoplastic copolymer of acrylonitrile, butadiene, and styrene."
+                },
+                {
+                    "id": "ph-39",
+                    "question": "Example of Natural Coloring agents are __________.",
+                    "options": [
+                        "Carotenoids, chlorophyll, caramel",
+                        "Tartrazine, sunset yellow",
+                        "Erythrosine, indigotine",
+                        "Brilliant blue FCF"
+                    ],
+                    "answer": 0,
+                    "explanation": "Natural colorants include plant and mineral pigments such as chlorophyll, carotenoids, and caramel."
+                },
+                {
+                    "id": "ph-40",
+                    "question": "BCG Vaccine is dried at __________ machine.",
+                    "options": [
+                        "Freeze dryer (lyophilizer)",
+                        "Fluid-bed dryer",
+                        "Tray oven",
+                        "Rotary evaporator"
+                    ],
+                    "answer": 0,
+                    "explanation": "BCG vaccine is lyophilized (freeze-dried) to preserve viability and stability."
+                },
+                {
+                    "id": "ph-41",
+                    "question": "Example of Negative mixture is __________.",
+                    "options": [
+                        "Oil and water",
+                        "Alcohol and water",
+                        "Glycerin and water",
+                        "Saline and dextrose"
+                    ],
+                    "answer": 0,
+                    "explanation": "A negative mixture consists of immiscible phases (like oil and water) that separate unless emulsified."
+                },
+                {
+                    "id": "ph-42",
+                    "question": "Syrup can be prepared from non-sucrose sugar like __________.",
+                    "options": [
+                        "Sorbitol or liquid glucose",
+                        "Paraffin wax",
+                        "Sodium chloride",
+                        "Talc"
+                    ],
+                    "answer": 0,
+                    "explanation": "Non-sucrose syrups may use polyols/sugars such as sorbitol, fructose, or liquid glucose."
+                },
+                {
+                    "id": "ph-43",
+                    "question": "Sieve no. 10 means?",
+                    "options": [
+                        "Coarse sieve (~10 meshes/inch; 1.70 mm IP nominal aperture)",
+                        "Ultrafine 10 nm membrane",
+                        "10% moisture limit",
+                        "10 mL capacity"
+                    ],
+                    "answer": 0,
+                    "explanation": "Sieve number 10 identifies a coarse pharmacopoeial sieve with its corresponding nominal aperture."
+                },
+                {
+                    "id": "ph-44",
+                    "question": "The first edition of IP was published in the year __________.",
+                    "options": [
+                        "1955",
+                        "1947",
+                        "1966",
+                        "1985"
+                    ],
+                    "answer": 0,
+                    "explanation": "The first edition of the Indian Pharmacopoeia was published in 1955."
+                },
+                {
+                    "id": "ph-45",
+                    "question": "Methylparaben, propylparaben are examples of __________.",
+                    "options": [
+                        "Antimicrobial preservatives",
+                        "Disintegrants",
+                        "Plasticizers",
+                        "Humectants"
+                    ],
+                    "answer": 0,
+                    "explanation": "Parabens are widely used antimicrobial preservatives in aqueous and semisolid dosage forms."
+                },
+                {
+                    "id": "ph-46",
+                    "question": "Fibrous materials are size reduced by hammer mill.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hammer mills use high-speed impact and are suitable for fibrous, tough, or brittle materials."
+                },
+                {
+                    "id": "ph-47",
+                    "question": "Triple roller mill is used for the preparation of __________.",
+                    "options": [
+                        "Ointments and pastes",
+                        "Sterile IV fluids",
+                        "Dry granules",
+                        "Compressed tablets"
+                    ],
+                    "answer": 0,
+                    "explanation": "Triple roller mills apply shear forces to disperse solids in semisolid ointments and pastes."
+                },
+                {
+                    "id": "ph-48",
+                    "question": "Soxhlet apparatus is used in extraction.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": 0,
+                    "explanation": "Soxhlet extraction is a continuous solid-liquid extraction method using a refluxing solvent."
+                },
+                {
+                    "id": "ph-49",
+                    "question": "Darcy's Law is associated with rate of filtration.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": 0,
+                    "explanation": "Darcy's law relates filtrate flow rate to pressure drop, filter medium resistance, cake thickness, and viscosity."
+                },
+                {
+                    "id": "ph-50",
+                    "question": "__________ is a manufacturing defect of tablet.",
+                    "options": [
+                        "Capping (or lamination, picking, sticking)",
+                        "Sedimentation",
+                        "Creaming",
+                        "Phase inversion"
+                    ],
+                    "answer": 0,
+                    "explanation": "Capping, lamination, picking, and sticking are classic tablet compression defects."
+                },
+                {
+                    "id": "ph-51",
+                    "question": "Example of Glidant in tablet preparation is __________.",
+                    "options": [
+                        "Colloidal silicon dioxide (talc/corn starch)",
+                        "Magnesium stearate",
+                        "Sodium lauryl sulfate",
+                        "Shellac"
+                    ],
+                    "answer": 0,
+                    "explanation": "Glidants such as colloidal silicon dioxide improve powder flowability into die cavities."
+                },
+                {
+                    "id": "ph-52",
+                    "question": "Enteric coated tablets disintegrate in __________.",
+                    "options": [
+                        "Intestine",
+                        "Stomach",
+                        "Buccal cavity",
+                        "Esophagus"
+                    ],
+                    "answer": 0,
+                    "explanation": "Enteric polymers remain intact in acid and dissolve in the intestinal tract."
+                },
+                {
+                    "id": "ph-53",
+                    "question": "The biggest capsule size is denoted by __________.",
+                    "options": [
+                        "000",
+                        "5",
+                        "0",
+                        "1"
+                    ],
+                    "answer": 0,
+                    "explanation": "For standard hard gelatin capsules, 000 is the largest size and 5 is the smallest."
+                },
+                {
+                    "id": "ph-54",
+                    "question": "Ball mill works on the principle of __________.",
+                    "options": [
+                        "Impact and attrition",
+                        "Ultrasonic cavitation",
+                        "Cryogenic fracturing",
+                        "Jet micronization only"
+                    ],
+                    "answer": 0,
+                    "explanation": "Ball mills reduce particle size primarily by impact (falling balls) and attrition (rubbing)."
+                },
+                {
+                    "id": "ph-55",
+                    "question": "Define Vaccine.",
+                    "options": [
+                        "Biological preparation inducing active immunity against a disease",
+                        "Broad-spectrum systemic antibiotic",
+                        "Osmotic electrolyte enema",
+                        "Topical keratolytic"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vaccines stimulate adaptive immune memory without causing the full clinical disease."
+                },
+                {
+                    "id": "ph-56",
+                    "question": "Define Isotonic solution.",
+                    "options": [
+                        "Solution exerting the same osmotic pressure as body fluids/RBCs",
+                        "Hyperosmolar hypertonic infusion",
+                        "Saturated sugar syrup",
+                        "Volatile anesthetic gas"
+                    ],
+                    "answer": 0,
+                    "explanation": "Isotonic solutions maintain cell volume without hemolysis or crenation."
+                },
+                {
+                    "id": "ph-57",
+                    "question": "Define Metrology.",
+                    "options": [
+                        "Science of measurement, weights, and units",
+                        "Study of fungal taxonomy",
+                        "Analysis of ECG waveforms",
+                        "Design of cleanroom HVAC"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pharmaceutical metrology covers weights, measures, and conversion systems used in compounding."
+                },
+                {
+                    "id": "ph-58",
+                    "question": "Define Exotoxin.",
+                    "options": [
+                        "Soluble protein toxin secreted actively by living bacteria",
+                        "Lipopolysaccharide cell-wall component only",
+                        "Viral capsid protein",
+                        "Synthetic chelator"
+                    ],
+                    "answer": 0,
+                    "explanation": "Exotoxins are heat-labile protein toxins released by bacteria into surrounding media."
+                },
+                {
+                    "id": "ph-59",
+                    "question": "Define Antiseptic.",
+                    "options": [
+                        "Antimicrobial applied to living tissue to inhibit/destroy microbes",
+                        "Surface sterilant for surgical steel",
+                        "Oral anthelmintic",
+                        "Antipyretic analgesic"
+                    ],
+                    "answer": 0,
+                    "explanation": "Antiseptics are safe for skin and mucous membranes to reduce microbial counts."
+                },
+                {
+                    "id": "ph-60",
+                    "question": "Define Disinfectant.",
+                    "options": [
+                        "Chemical agent applied to inanimate objects to destroy pathogens",
+                        "Oral probiotic supplement",
+                        "Ophthalmic lubricant",
+                        "Vaccination adjuvant"
+                    ],
+                    "answer": 0,
+                    "explanation": "Disinfectants act on non-living surfaces and generally do not guarantee sporicidal sterility."
+                },
+                {
+                    "id": "ph-61",
+                    "question": "Define Evaporation.",
+                    "options": [
+                        "Vaporization of liquid from a surface below its boiling point",
+                        "Solidification of molten wax",
+                        "Precipitation of salts by cooling",
+                        "Sublimation of dry ice"
+                    ],
+                    "answer": 0,
+                    "explanation": "Evaporation concentrates solutions by removing volatile solvent from the exposed surface."
+                },
+                {
+                    "id": "ph-62",
+                    "question": "Define Fractional Distillation.",
+                    "options": [
+                        "Separation of miscible liquids with close boiling points via a fractionating column",
+                        "Filtration through asbestos pads",
+                        "Centrifugal phase separation",
+                        "Dry-heat sterilization"
+                    ],
+                    "answer": 0,
+                    "explanation": "Repeated vapor-liquid equilibration in a column separates components by volatility."
+                },
+                {
+                    "id": "ph-63",
+                    "question": "Define Tablet Triturate.",
+                    "options": [
+                        "Small, soft molded tablet containing potent drug for rapid dissolution",
+                        "Enteric-coated osmotic pump",
+                        "Chewable antacid block",
+                        "Multi-layered sustained tablet"
+                    ],
+                    "answer": 0,
+                    "explanation": "Tablet triturates are molded from dampened powder (often lactose/sucrose) for accurate small doses."
+                },
+                {
+                    "id": "ph-64",
+                    "question": "Define Implant.",
+                    "options": [
+                        "Sterile depot dosage form placed subcutaneously for prolonged release",
+                        "Oral effervescent granule",
+                        "Nasal metered spray",
+                        "Rectal soap enema"
+                    ],
+                    "answer": 0,
+                    "explanation": "Implants deliver drugs slowly over weeks to months after insertion under the skin."
+                },
+                {
+                    "id": "ph-65",
+                    "question": "Define Microencapsulation.",
+                    "options": [
+                        "Enclosing tiny solid particles or liquid droplets in a thin coating",
+                        "Compressing powder under high force",
+                        "Filtering pyrogens with charcoal",
+                        "Distilling essential oils"
+                    ],
+                    "answer": 0,
+                    "explanation": "Microencapsulation masks taste, protects labile actives, and modifies release."
+                }
+            ]
         },
         {
-          "id": "pc-02",
-          "question": "In the limit test for sulphate, which reagent is added to precipitate sulphate as barium sulphate?",
-          "options": ["Silver nitrate", "Barium chloride", "Thioglycolic acid", "Potassium iodide"],
-          "answer": 1,
-          "explanation": "Sulphate ions react with barium chloride in dilute HCl to produce barium sulphate turbidity."
+            "id": "pharmaceutical-chemistry",
+            "name": "Pharmaceutical Chemistry",
+            "code": "ER20-12T",
+            "questions": [
+                {
+                    "id": "pc-01",
+                    "question": "The IP limit test for chloride is based on the turbidity formed by the reaction with which reagent?",
+                    "options": [
+                        "Barium chloride",
+                        "Silver nitrate",
+                        "Lead acetate",
+                        "Ammonium oxalate"
+                    ],
+                    "answer": 1,
+                    "explanation": "Soluble chlorides react with silver nitrate in dilute nitric acid to form white silver chloride opalescence."
+                },
+                {
+                    "id": "pc-02",
+                    "question": "In the limit test for sulphate, which reagent is added to precipitate sulphate as barium sulphate?",
+                    "options": [
+                        "Silver nitrate",
+                        "Barium chloride",
+                        "Thioglycolic acid",
+                        "Potassium iodide"
+                    ],
+                    "answer": 1,
+                    "explanation": "Sulphate ions react with barium chloride in dilute HCl to produce barium sulphate turbidity."
+                },
+                {
+                    "id": "pc-03",
+                    "question": "Which reagent gives a purple color with ferrous ions in the IP limit test for iron?",
+                    "options": [
+                        "Phenolphthalein",
+                        "Thioglycolic acid",
+                        "Diphenylcarbazone",
+                        "Mercuric chloride"
+                    ],
+                    "answer": 1,
+                    "explanation": "In ammoniacal citrate medium, thioglycolic acid reduces ferric iron and forms a purple ferrous thioglycolate complex."
+                },
+                {
+                    "id": "pc-04",
+                    "question": "The Gutzeit apparatus is used in the limit test for which impurity?",
+                    "options": [
+                        "Lead",
+                        "Iron",
+                        "Arsenic",
+                        "Chloride"
+                    ],
+                    "answer": 2,
+                    "explanation": "Arsenic is converted to arsine gas, which stains mercuric chloride paper yellow to brown in the Gutzeit apparatus."
+                },
+                {
+                    "id": "pc-05",
+                    "question": "What is the role of citric acid in the limit test for iron?",
+                    "options": [
+                        "Acts as oxidizing agent",
+                        "Prevents precipitation of iron as hydroxide",
+                        "Forms purple color directly",
+                        "Acidifies the gas"
+                    ],
+                    "answer": 1,
+                    "explanation": "Citric acid complexes with iron so it stays soluble when ammonia is added to make the solution alkaline."
+                },
+                {
+                    "id": "pc-06",
+                    "question": "Which titration method uses EDTA as the titrant to determine metal ions like calcium and magnesium?",
+                    "options": [
+                        "Redox titration",
+                        "Complexometric titration",
+                        "Non-aqueous titration",
+                        "Acid-base titration"
+                    ],
+                    "answer": 1,
+                    "explanation": "EDTA forms stable 1:1 chelate complexes with polyvalent metal ions in complexometric titrations."
+                },
+                {
+                    "id": "pc-07",
+                    "question": "Which indicator is commonly used in the assay of calcium gluconate with EDTA?",
+                    "options": [
+                        "Methyl orange",
+                        "Mordant black II (Eriochrome Black T)",
+                        "Starch mucilage",
+                        "Phenol red"
+                    ],
+                    "answer": 1,
+                    "explanation": "Mordant black II (Eriochrome Black T) changes from wine red to pure blue at the EDTA complexometric endpoint."
+                },
+                {
+                    "id": "pc-08",
+                    "question": "Non-aqueous titrations are primarily used to assay which class of drugs?",
+                    "options": [
+                        "Strong inorganic acids",
+                        "Weakly basic or acidic organic drugs",
+                        "Alkali chlorides",
+                        "Inert gases"
+                    ],
+                    "answer": 1,
+                    "explanation": "Glacial acetic acid and perchloric acid allow sharp endpoints for very weak bases that cannot be titrated in water."
+                },
+                {
+                    "id": "pc-09",
+                    "question": "Which compound is commonly used as an inorganic dental anticaries agent?",
+                    "options": [
+                        "Sodium fluoride",
+                        "Magnesium oxide",
+                        "Barium sulphate",
+                        "Copper sulphate"
+                    ],
+                    "answer": 0,
+                    "explanation": "Sodium fluoride strengthens tooth enamel by forming acid-resistant fluorapatite crystals."
+                },
+                {
+                    "id": "pc-10",
+                    "question": "What is the main pharmaceutical use of barium sulphate (BaSO4)?",
+                    "options": [
+                        "Antacid",
+                        "Radiopaque contrast medium",
+                        "Astringent",
+                        "Emetic"
+                    ],
+                    "answer": 1,
+                    "explanation": "Insoluble barium sulphate absorbs X-rays and is used as a contrast meal for gastrointestinal radiography."
+                },
+                {
+                    "id": "pc-11",
+                    "question": "A buffer solution resists changes in pH upon addition of small amounts of acid or base. Which equation calculates buffer pH?",
+                    "options": [
+                        "Stokes' equation",
+                        "Henderson-Hasselbalch equation",
+                        "Noyes-Whitney equation",
+                        "Arrhenius equation"
+                    ],
+                    "answer": 1,
+                    "explanation": "The Henderson-Hasselbalch equation relates pH, pKa, and the ratio of conjugate base to weak acid."
+                },
+                {
+                    "id": "pc-12",
+                    "question": "Which inorganic compound is used as a saline cathartic (osmotic laxative)?",
+                    "options": [
+                        "Aluminium hydroxide",
+                        "Magnesium sulphate (Epsom salt)",
+                        "Silver nitrate",
+                        "Zinc oxide"
+                    ],
+                    "answer": 1,
+                    "explanation": "Magnesium sulphate draws water into the intestinal lumen by osmosis, stimulating bowel evacuation."
+                },
+                {
+                    "id": "pc-13",
+                    "question": "Which compound is known chemically as 'baking soda' and acts as a systemic antacid?",
+                    "options": [
+                        "Sodium carbonate",
+                        "Sodium bicarbonate",
+                        "Calcium carbonate",
+                        "Potassium citrate"
+                    ],
+                    "answer": 1,
+                    "explanation": "Sodium bicarbonate (NaHCO3) rapidly neutralizes gastric HCl and is absorbed systemically."
+                },
+                {
+                    "id": "pc-14",
+                    "question": "Why is aluminium hydroxide often combined with magnesium trisilicate in antacid formulations?",
+                    "options": [
+                        "To increase bitterness",
+                        "To balance constipation and diarrhea side effects",
+                        "To act as a sedative",
+                        "To lower shelf life"
+                    ],
+                    "answer": 1,
+                    "explanation": "Aluminium salts cause constipation while magnesium salts cause laxation; combining them balances bowel motility."
+                },
+                {
+                    "id": "pc-15",
+                    "question": "Which heterocyclic ring is present in the antihistamine drug diphenhydramine or the sedative phenobarbitone?",
+                    "options": [
+                        "Pyrimidine (barbituric acid)",
+                        "Indole",
+                        "Thiophene",
+                        "Furan"
+                    ],
+                    "answer": 0,
+                    "explanation": "Barbiturates such as phenobarbitone are derivatives of pyrimidine-2,4,6-trione (barbituric acid)."
+                },
+                {
+                    "id": "pc-16",
+                    "question": "Which heteroatom is present in a five-membered pyridine-like ring called pyrrole?",
+                    "options": [
+                        "Oxygen",
+                        "Sulfur",
+                        "Nitrogen",
+                        "Phosphorus"
+                    ],
+                    "answer": 2,
+                    "explanation": "Pyrrole is a five-membered aromatic heterocycle containing one nitrogen atom."
+                },
+                {
+                    "id": "pc-17",
+                    "question": "Which drug is classified as a topical antimicrobial and astringent containing silver?",
+                    "options": [
+                        "Silver nitrate",
+                        "Ferrous sulphate",
+                        "Sodium citrate",
+                        "Calcium lactate"
+                    ],
+                    "answer": 0,
+                    "explanation": "Silver nitrate precipitates bacterial proteins and acts as an antiseptic/astringent (e.g., prophylaxis of ophthalmia)."
+                },
+                {
+                    "id": "pc-18",
+                    "question": "Which primary standard is used to standardize potassium permanganate (KMnO4) solutions?",
+                    "options": [
+                        "Sodium hydroxide",
+                        "Oxalic acid",
+                        "Hydrochloric acid",
+                        "Acetic acid"
+                    ],
+                    "answer": 1,
+                    "explanation": "Oxalic acid in hot dilute sulphuric acid is the classic primary standard for redox titration against KMnO4."
+                },
+                {
+                    "id": "pc-19",
+                    "question": "Which medicinal gas is stored in cylinders painted black with a white shoulder?",
+                    "options": [
+                        "Nitrous oxide",
+                        "Carbon dioxide",
+                        "Oxygen",
+                        "Cyclopropane"
+                    ],
+                    "answer": 2,
+                    "explanation": "Under medical gas color coding, oxygen cylinders have a black body and white shoulder."
+                },
+                {
+                    "id": "pc-20",
+                    "question": "What is the chemical formula of Boric acid, used as a mild ophthalmic antiseptic?",
+                    "options": [
+                        "H2BO3",
+                        "H3BO3",
+                        "HBO2",
+                        "Na2B4O7"
+                    ],
+                    "answer": 1,
+                    "explanation": "Boric acid (orthoboric acid) has the molecular formula H3BO3."
+                }
+            ]
         },
         {
-          "id": "pc-03",
-          "question": "Which reagent gives a purple color with ferrous ions in the IP limit test for iron?",
-          "options": ["Phenolphthalein", "Thioglycolic acid", "Diphenylcarbazone", "Mercuric chloride"],
-          "answer": 1,
-          "explanation": "In ammoniacal citrate medium, thioglycolic acid reduces ferric iron and forms a purple ferrous thioglycolate complex."
+            "id": "pharmacognosy",
+            "name": "Pharmacognosy",
+            "code": "ER20-13T",
+            "questions": [
+                {
+                    "id": "pg-01",
+                    "question": "Shark liver oil is a rich source of which vitamin?",
+                    "options": [
+                        "Vitamin A",
+                        "Vitamin C",
+                        "Vitamin B12",
+                        "Vitamin K"
+                    ],
+                    "answer": 0,
+                    "explanation": "Shark liver oil is primarily used as a natural source of Vitamin A (retinol)."
+                },
+                {
+                    "id": "pg-02",
+                    "question": "Which crude drug is commonly used as a dental analgesic?",
+                    "options": [
+                        "Senna",
+                        "Clove (Clove oil)",
+                        "Cinchona",
+                        "Rauwolfia"
+                    ],
+                    "answer": 1,
+                    "explanation": "Clove oil contains eugenol, which acts as a local anesthetic and dental analgesic."
+                },
+                {
+                    "id": "pg-03",
+                    "question": "Senna leaves contain which type of glycosides?",
+                    "options": [
+                        "Cardiac glycosides",
+                        "Anthraquinone glycosides",
+                        "Saponin glycosides",
+                        "Cyanogenetic glycosides"
+                    ],
+                    "answer": 1,
+                    "explanation": "Senna contains sennosides, which are anthraquinone glycosides with laxative action."
+                },
+                {
+                    "id": "pg-04",
+                    "question": "Cinchona belongs to which plant family?",
+                    "options": [
+                        "Rubiaceae",
+                        "Solanaceae",
+                        "Papaveraceae",
+                        "Apocynaceae"
+                    ],
+                    "answer": 0,
+                    "explanation": "Cinchona (source of quinine) belongs to the family Rubiaceae."
+                },
+                {
+                    "id": "pg-05",
+                    "question": "Colchicine is primarily used in the treatment of:",
+                    "options": [
+                        "Gout",
+                        "Malaria",
+                        "Asthma",
+                        "Leprosy"
+                    ],
+                    "answer": 0,
+                    "explanation": "Colchicine is an anti-inflammatory alkaloid used to treat and prevent acute gout attacks."
+                },
+                {
+                    "id": "pg-06",
+                    "question": "Opium belongs to the family Papaveraceae, and the chief constituent of opium latex is:",
+                    "options": [
+                        "Atropine",
+                        "Morphine",
+                        "Reserpine",
+                        "Quinine"
+                    ],
+                    "answer": 1,
+                    "explanation": "Morphine is the principal alkaloid found in the dried latex of Papaver somniferum."
+                },
+                {
+                    "id": "pg-07",
+                    "question": "Which of the following is an unorganised drug (NOT an organised drug)?",
+                    "options": [
+                        "Senna leaf",
+                        "Cinchona bark",
+                        "Agar",
+                        "Clove bud"
+                    ],
+                    "answer": 2,
+                    "explanation": "Agar is a dried mucilaginous substance without cellular structure, making it an unorganised drug."
+                },
+                {
+                    "id": "pg-08",
+                    "question": "The Keller-Killiani test is performed to identify:",
+                    "options": [
+                        "Alkaloids",
+                        "Cardiac glycosides",
+                        "Tannins",
+                        "Volatile oils"
+                    ],
+                    "answer": 1,
+                    "explanation": "The Keller-Killiani test detects deoxy sugars (like digitoxose) found in cardiac glycosides."
+                },
+                {
+                    "id": "pg-09",
+                    "question": "Triglycerides of ricinoleic acid are the main constituent of:",
+                    "options": [
+                        "Castor oil",
+                        "Shark liver oil",
+                        "Clove oil",
+                        "Chaulmoogra oil"
+                    ],
+                    "answer": 0,
+                    "explanation": "Castor oil contains ricinoleic acid triglycerides and is uniquely soluble in alcohol."
+                },
+                {
+                    "id": "pg-10",
+                    "question": "Which xanthine derivative / alkaloid of tea leaf is used as a CNS stimulant?",
+                    "options": [
+                        "Caffeine",
+                        "Morphine",
+                        "Emetine",
+                        "Ergometrine"
+                    ],
+                    "answer": 0,
+                    "explanation": "Caffeine is a purine (xanthine) alkaloid found in tea leaves and coffee beans that stimulates the CNS."
+                },
+                {
+                    "id": "pg-11",
+                    "question": "Which drug has oxytocic action, and which of its alkaloids is water-soluble?",
+                    "options": [
+                        "Ergot / Ergometrine",
+                        "Vinca / Vincristine",
+                        "Senna / Sennoside",
+                        "Opium / Codeine"
+                    ],
+                    "answer": 0,
+                    "explanation": "Ergot has oxytocic properties; ergometrine (ergonovine) is its water-soluble alkaloid."
+                },
+                {
+                    "id": "pg-12",
+                    "question": "The pungent principle of ginger is:",
+                    "options": [
+                        "Gingerol",
+                        "Eugenol",
+                        "Azadirachtin",
+                        "Bixin"
+                    ],
+                    "answer": 0,
+                    "explanation": "Gingerol is the primary phenolic compound responsible for the pungency of fresh ginger."
+                },
+                {
+                    "id": "pg-13",
+                    "question": "Who is known as the Father of the Homeopathy system of medicine?",
+                    "options": [
+                        "Samuel Hahnemann",
+                        "Hippocrates",
+                        "Charaka",
+                        "Galen"
+                    ],
+                    "answer": 0,
+                    "explanation": "German physician Samuel Hahnemann founded the homeopathic system of medicine."
+                },
+                {
+                    "id": "pg-14",
+                    "question": "The principal protein found in milk is:",
+                    "options": [
+                        "Casein",
+                        "Albumin",
+                        "Gelatin",
+                        "Keratin"
+                    ],
+                    "answer": 0,
+                    "explanation": "Casein makes up the majority of the protein content in mammalian milk."
+                },
+                {
+                    "id": "pg-15",
+                    "question": "Which of the following crude drugs has anti-diabetic properties?",
+                    "options": [
+                        "Gymnema (Pterocarpus / Fenugreek)",
+                        "Cinchona",
+                        "Ipecac",
+                        "Clove"
+                    ],
+                    "answer": 0,
+                    "explanation": "Gymnema sylvestre, Pterocarpus marsupium, and Fenugreek are classic anti-diabetic crude drugs."
+                },
+                {
+                    "id": "pg-16",
+                    "question": "Nutmeg is rich in which type of phytoconstituent?",
+                    "options": [
+                        "Volatile oil",
+                        "Tannins",
+                        "Anthraquinones",
+                        "Cardiac glycosides"
+                    ],
+                    "answer": 0,
+                    "explanation": "Nutmeg (Myristica fragrans) contains volatile oil rich in myristicin and sabinene."
+                },
+                {
+                    "id": "pg-17",
+                    "question": "The Ayurvedic dosage form equivalent to tablets is known as:",
+                    "options": [
+                        "Vati",
+                        "Avaleha",
+                        "Asava",
+                        "Churna"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vati (or Gutika) refers to solid pill/tablet preparations in Ayurveda."
+                },
+                {
+                    "id": "pg-18",
+                    "question": "The Gambier fluorescin test is used to identify:",
+                    "options": [
+                        "Pale Catechu",
+                        "Black Catechu",
+                        "Opium",
+                        "Senna"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pale catechu (Uncaria gambier) gives a green fluorescence in the Gambier fluorescin test."
+                },
+                {
+                    "id": "pg-19",
+                    "question": "Reserpine is an active alkaloid found in:",
+                    "options": [
+                        "Rauwolfia",
+                        "Belladonna",
+                        "Nux vomica",
+                        "Vinca"
+                    ],
+                    "answer": 0,
+                    "explanation": "Reserpine is an indole alkaloid isolated from Rauwolfia serpentina, used as an antihypertensive."
+                },
+                {
+                    "id": "pg-20",
+                    "question": "Which mucilage-containing crude drug is used as a bulk-forming purgative?",
+                    "options": [
+                        "Isabgol (Ispaghula)",
+                        "Clove",
+                        "Cinchona",
+                        "Ginger"
+                    ],
+                    "answer": 0,
+                    "explanation": "Isabgol husk contains mucilage that absorbs water and swells, acting as a gentle bulk laxative."
+                },
+                {
+                    "id": "pg-21",
+                    "question": "Atropine is an example of which class of alkaloids?",
+                    "options": [
+                        "Tropane alkaloid",
+                        "Indole alkaloid",
+                        "Quinoline alkaloid",
+                        "Purine alkaloid"
+                    ],
+                    "answer": 0,
+                    "explanation": "Atropine is a tropane alkaloid derived from Solanaceae plants such as Belladonna and Datura."
+                },
+                {
+                    "id": "pg-22",
+                    "question": "Trichomes are outgrowths of which plant cells?",
+                    "options": [
+                        "Epidermal cells",
+                        "Xylem vessels",
+                        "Phloem fibers",
+                        "Mesophyll cells"
+                    ],
+                    "answer": 0,
+                    "explanation": "Trichomes (plant hairs) are specialized unicellular or multicellular outgrowths of the epidermis."
+                },
+                {
+                    "id": "pg-23",
+                    "question": "Which crude drug is classically used as an emetic?",
+                    "options": [
+                        "Ipecac",
+                        "Senna",
+                        "Cardamom",
+                        "Asafoetida"
+                    ],
+                    "answer": 0,
+                    "explanation": "Ipecacuanha (containing emetine and cephaeline) induces vomiting and is used as an emetic."
+                },
+                {
+                    "id": "pg-24",
+                    "question": "Which German scientist coined the term 'Pharmacognosy' in his book Analecta Pharmacognostica?",
+                    "options": [
+                        "Seydler (C. A. Seydler)",
+                        "Paracelsus",
+                        "Linnaeus",
+                        "Hahnemann"
+                    ],
+                    "answer": 0,
+                    "explanation": "C. A. Seydler introduced the term Pharmacognosy in 1815 in Analecta Pharmacognostica."
+                },
+                {
+                    "id": "pg-25",
+                    "question": "The Indian Pharmacopoeia follows which system of classification for crude drugs?",
+                    "options": [
+                        "Alphabetical classification",
+                        "Morphological classification",
+                        "Taxonomical classification",
+                        "Chemical classification"
+                    ],
+                    "answer": 0,
+                    "explanation": "Official pharmacopoeias such as the IP list crude drugs in alphabetical order."
+                },
+                {
+                    "id": "pg-26",
+                    "question": "Mayer's reagent is used as a chemical test to detect:",
+                    "options": [
+                        "Alkaloids",
+                        "Glycosides",
+                        "Carbohydrates",
+                        "Proteins"
+                    ],
+                    "answer": 0,
+                    "explanation": "Mayer's reagent (potassium mercuric iodide) produces a cream-colored precipitate with most alkaloids."
+                },
+                {
+                    "id": "pg-27",
+                    "question": "Latex is present in which specialized tissue of certain plants?",
+                    "options": [
+                        "Laticiferous tissue",
+                        "Parenchyma only",
+                        "Collenchyma",
+                        "Sclerenchyma"
+                    ],
+                    "answer": 0,
+                    "explanation": "Latex is stored and secreted within laticiferous cells or vessels."
+                },
+                {
+                    "id": "pg-28",
+                    "question": "When both edges of a bark roll independently due to shrinkage, it is called a:",
+                    "options": [
+                        "Double quill",
+                        "Single quill",
+                        "Channelled bark",
+                        "Curved bark"
+                    ],
+                    "answer": 0,
+                    "explanation": "A double quill forms when each lateral margin of the bark rolls inward separately."
+                },
+                {
+                    "id": "pg-29",
+                    "question": "Quantitative microscopic evaluation of a powdered drug is performed by the:",
+                    "options": [
+                        "Lycopodium spore method",
+                        "Keller-Killiani test",
+                        "Swelling index test",
+                        "Molisch test"
+                    ],
+                    "answer": 0,
+                    "explanation": "The Lycopodium spore method estimates powdered drug purity by counting particles against spores."
+                },
+                {
+                    "id": "pg-30",
+                    "question": "What is the full form of HPTLC?",
+                    "options": [
+                        "High Performance Thin Layer Chromatography",
+                        "High Pressure Total Liquid Chromatography",
+                        "High Purity Thermal Layer Calibration",
+                        "High Precision Trace Lipid Column"
+                    ],
+                    "answer": 0,
+                    "explanation": "HPTLC stands for High Performance Thin Layer Chromatography, widely used in herbal drug standardization."
+                },
+                {
+                    "id": "pg-31",
+                    "question": "Chemically, Kaolin is:",
+                    "options": [
+                        "Hydrated aluminium silicate",
+                        "Calcium carbonate",
+                        "Magnesium hydroxide",
+                        "Sodium bicarbonate"
+                    ],
+                    "answer": 0,
+                    "explanation": "Kaolin is purified, native hydrated aluminium silicate used as an adsorbent."
+                },
+                {
+                    "id": "pg-32",
+                    "question": "'Deadly Nightshade' is the synonym of:",
+                    "options": [
+                        "Belladonna",
+                        "Nux vomica",
+                        "Rauwolfia",
+                        "Opium"
+                    ],
+                    "answer": 0,
+                    "explanation": "Atropa belladonna is commonly known as Deadly Nightshade."
+                },
+                {
+                    "id": "pg-33",
+                    "question": "Amla fruit is a rich natural source of:",
+                    "options": [
+                        "Vitamin C",
+                        "Vitamin A",
+                        "Vitamin D",
+                        "Vitamin K"
+                    ],
+                    "answer": 0,
+                    "explanation": "Amla (Emblica officinalis) is exceptionally rich in ascorbic acid (Vitamin C)."
+                },
+                {
+                    "id": "pg-34",
+                    "question": "Which oil is used as a purgative drug?",
+                    "options": [
+                        "Castor oil",
+                        "Clove oil",
+                        "Eucalyptus oil",
+                        "Lemon oil"
+                    ],
+                    "answer": 0,
+                    "explanation": "Castor oil is a stimulant laxative/purgative due to ricinoleic acid released in the intestine."
+                },
+                {
+                    "id": "pg-35",
+                    "question": "'Devil's dung' is the synonym of:",
+                    "options": [
+                        "Asafoetida",
+                        "Myrrh",
+                        "Benzoin",
+                        "Aloe"
+                    ],
+                    "answer": 0,
+                    "explanation": "Asafoetida is called 'Devil's dung' due to its strong, pungent sulfurous odor."
+                },
+                {
+                    "id": "pg-36",
+                    "question": "Which oil possesses antileprotic activity?",
+                    "options": [
+                        "Chaulmoogra oil",
+                        "Castor oil",
+                        "Shark liver oil",
+                        "Olive oil"
+                    ],
+                    "answer": 0,
+                    "explanation": "Chaulmoogra oil (containing chaulmoogric and hydnocarpic acids) was historically used against leprosy."
+                },
+                {
+                    "id": "pg-37",
+                    "question": "The specific gravity of honey is more than 1. [True / False]",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": 0,
+                    "explanation": "True—honey is denser than water, typically having a specific gravity around 1.4."
+                },
+                {
+                    "id": "pg-38",
+                    "question": "Which of the following drugs is obtained from animal origin?",
+                    "options": [
+                        "Gelatin",
+                        "Senna",
+                        "Cinchona",
+                        "Agar"
+                    ],
+                    "answer": 0,
+                    "explanation": "Gelatin is derived by partial hydrolysis of collagen from animal tissues."
+                },
+                {
+                    "id": "pg-39",
+                    "question": "'Laha' and 'Paka' are synonyms of which Ayurvedic formulation?",
+                    "options": [
+                        "Avaleha",
+                        "Vati",
+                        "Churna",
+                        "Bhasma"
+                    ],
+                    "answer": 0,
+                    "explanation": "Avaleha (a semi-solid herbal confection/electuary) is also known as Laha or Paka."
+                },
+                {
+                    "id": "pg-40",
+                    "question": "Bixin (a natural carotenoid colorant from annatto) is present in food sources EXCEPT:",
+                    "options": [
+                        "Broccoli",
+                        "Cheese",
+                        "Butter",
+                        "Margarine"
+                    ],
+                    "answer": 0,
+                    "explanation": "Annatto/bixin is commonly used to color dairy and spreads, not green vegetables like broccoli."
+                },
+                {
+                    "id": "pg-41",
+                    "question": "Aromatic plants characteristically possess:",
+                    "options": [
+                        "Essential (volatile) oils",
+                        "Alkaloids only",
+                        "Mucilage only",
+                        "Fixed fats only"
+                    ],
+                    "answer": 0,
+                    "explanation": "Aromatic plants owe their fragrance to volatile/essential oils stored in secretory structures."
+                },
+                {
+                    "id": "pg-42",
+                    "question": "Which match of crude drug to its primary therapeutic activity is correct?",
+                    "options": [
+                        "Senna: Laxative | Clove: Dental analgesic | Cinchona: Antimalarial | Vinca: Anticancer | Rauwolfia: Antihypertensive",
+                        "Senna: Antimalarial | Clove: Laxative | Cinchona: Anticancer | Vinca: Antihypertensive | Rauwolfia: Dental analgesic",
+                        "Senna: Anticancer | Clove: Antihypertensive | Cinchona: Laxative | Vinca: Dental analgesic | Rauwolfia: Antimalarial",
+                        "None of the above"
+                    ],
+                    "answer": 0,
+                    "explanation": "Senna is a laxative, Clove is a dental analgesic, Cinchona is antimalarial, Vinca is anticancer, and Rauwolfia is antihypertensive."
+                },
+                {
+                    "id": "pg-43",
+                    "question": "Solanaceous crude drugs (like Belladonna and Datura) contain which type of alkaloids?",
+                    "options": [
+                        "Tropane alkaloids",
+                        "Isoquinoline alkaloids",
+                        "Purine alkaloids",
+                        "Steroidal alkaloids"
+                    ],
+                    "answer": 0,
+                    "explanation": "Atropine, hyoscyamine, and hyoscine (scopolamine) are tropane alkaloids from Solanaceae plants."
+                },
+                {
+                    "id": "pg-44",
+                    "question": "The swelling test is used to detect the purity of Ispaghula. [True / False]",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": 0,
+                    "explanation": "True—the swelling factor/index measures the volume occupied by swollen mucilage of Ispaghula."
+                },
+                {
+                    "id": "pg-45",
+                    "question": "The major active constituent of Neem is:",
+                    "options": [
+                        "Azadirachtin",
+                        "Gingerol",
+                        "Reserpine",
+                        "Colchicine"
+                    ],
+                    "answer": 0,
+                    "explanation": "Azadirachtin is a limonoid triterpenoid responsible for neem's insecticidal and medicinal properties."
+                }
+            ]
         },
         {
-          "id": "pc-04",
-          "question": "The Gutzeit apparatus is used in the limit test for which impurity?",
-          "options": ["Lead", "Iron", "Arsenic", "Chloride"],
-          "answer": 2,
-          "explanation": "Arsenic is converted to arsine gas, which stains mercuric chloride paper yellow to brown in the Gutzeit apparatus."
+            "id": "human-anatomy-physiology",
+            "name": "Human Anatomy & Physiology",
+            "code": "ER20-12T",
+            "questions": [
+                {
+                    "id": "hap-01",
+                    "question": "What are the four basic tissues of the human body?",
+                    "options": [
+                        "Epithelial, connective, muscular, nervous",
+                        "Bone, cartilage, blood, lymph",
+                        "Skin, fascia, tendon, ligament",
+                        "Striated, smooth, cardiac, adipose"
+                    ],
+                    "answer": 0,
+                    "explanation": "The four primary tissue types in the human body are epithelial, connective, muscular, and nervous tissue."
+                },
+                {
+                    "id": "hap-02",
+                    "question": "What is a synapse?",
+                    "options": [
+                        "Functional junction between two neurons or a neuron and effector",
+                        "Protective sheath around an axon",
+                        "Cluster of cell bodies in the brain",
+                        "Gap in the myelin sheath"
+                    ],
+                    "answer": 0,
+                    "explanation": "A synapse is the specialized site where impulses are transmitted (usually chemically via neurotransmitters) from one neuron to another or to an effector cell."
+                },
+                {
+                    "id": "hap-03",
+                    "question": "What is the common site of fertilisation?",
+                    "options": [
+                        "Ampulla of the fallopian (uterine) tube",
+                        "Fundus of the uterus",
+                        "Cervical canal",
+                        "Ovarian medulla"
+                    ],
+                    "answer": 0,
+                    "explanation": "Fertilisation typically occurs in the ampullary region of the fallopian tube."
+                },
+                {
+                    "id": "hap-04",
+                    "question": "What is the blood-brain barrier?",
+                    "options": [
+                        "Selective permeability barrier formed by brain capillaries and astrocytes",
+                        "Venous sinus draining the dura mater",
+                        "Arterial ring at the base of the brain",
+                        "Cerebrospinal fluid absorption valve"
+                    ],
+                    "answer": 0,
+                    "explanation": "Tight junctions in cerebral capillaries, supported by astrocyte end-feet, restrict passage of many solutes and pathogens into the CNS."
+                },
+                {
+                    "id": "hap-05",
+                    "question": "What is dwarfism?",
+                    "options": [
+                        "Abnormally short stature, commonly from childhood growth hormone deficiency",
+                        "Excessive longitudinal growth before epiphyseal closure",
+                        "Lateral curvature of the vertebral column",
+                        "Loss of bone mineral density in elders"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pituitary dwarfism results from insufficient growth hormone secretion during childhood, causing proportionate short stature."
+                },
+                {
+                    "id": "hap-06",
+                    "question": "What is erythropoiesis?",
+                    "options": [
+                        "Formation and maturation of red blood cells (erythrocytes)",
+                        "Destruction of aged platelets in the spleen",
+                        "Clotting cascade activation",
+                        "Synthesis of immunoglobulin chains"
+                    ],
+                    "answer": 0,
+                    "explanation": "Erythropoiesis is the production of RBCs in red bone marrow, stimulated primarily by erythropoietin."
+                },
+                {
+                    "id": "hap-07",
+                    "question": "What is the first heart sound?",
+                    "options": [
+                        "S1 (lub), caused by closure of AV (mitral and tricuspid) valves",
+                        "S2 (dub), caused by closure of semilunar valves",
+                        "S3, caused by rapid ventricular filling",
+                        "S4, caused by atrial contraction"
+                    ],
+                    "answer": 0,
+                    "explanation": "The first heart sound ('lub') marks the start of ventricular systole as the mitral and tricuspid valves close."
+                },
+                {
+                    "id": "hap-08",
+                    "question": "What is a lamella?",
+                    "options": [
+                        "Concentric or parallel thin layer of bone matrix (or myelin/cell wall)",
+                        "Capillary bed in the renal cortex",
+                        "Valve leaflet of the coronary sinus",
+                        "Motor end-plate receptor"
+                    ],
+                    "answer": 0,
+                    "explanation": "In compact bone (osteons), lamellae are thin concentric rings of calcified matrix arranged around a Haversian canal."
+                },
+                {
+                    "id": "hap-09",
+                    "question": "What is Einthoven's triangle?",
+                    "options": [
+                        "Equilateral triangle formed by limb ECG leads I, II, and III",
+                        "Anatomical border of the carotid sheath",
+                        "Ventricular conduction bundle branch",
+                        "Area of cardiac dullness on percussion"
+                    ],
+                    "answer": 0,
+                    "explanation": "Einthoven's triangle models the electrical axes of standard bipolar limb leads (right arm, left arm, left leg) with the heart at the center."
+                },
+                {
+                    "id": "hap-10",
+                    "question": "What is rigor mortis?",
+                    "options": [
+                        "Post-mortem stiffening of muscles due to ATP depletion",
+                        "Pooling of blood in dependent vessels after death",
+                        "Cooling of the body after death",
+                        "Autolysis of intestinal mucosa"
+                    ],
+                    "answer": 0,
+                    "explanation": "Without ATP after death, actin-myosin cross-bridges cannot detach, causing temporary muscular rigidity."
+                },
+                {
+                    "id": "hap-11",
+                    "question": "What are pleurae?",
+                    "options": [
+                        "Double-layered serous membranes enclosing each lung",
+                        "Cartilaginous rings of the trachea",
+                        "Lymph nodes at the hilum",
+                        "Fibrous sacs around the heart"
+                    ],
+                    "answer": 0,
+                    "explanation": "Each lung is covered by visceral and parietal pleura with pleural fluid between them to reduce friction during breathing."
+                },
+                {
+                    "id": "hap-12",
+                    "question": "What is EEG?",
+                    "options": [
+                        "Electroencephalogram, recording electrical activity of the brain",
+                        "Recording of extraocular eye movements",
+                        "Ultrasound imaging of the gallbladder",
+                        "Spirometric gas-exchange trace"
+                    ],
+                    "answer": 0,
+                    "explanation": "EEG measures voltage fluctuations from ionic current flows within cortical neurons using scalp electrodes."
+                },
+                {
+                    "id": "hap-13",
+                    "question": "What is thrombocytopenia?",
+                    "options": [
+                        "Abnormally low platelet count in blood",
+                        "Excessive circulating neutrophils",
+                        "Elevated serum ferritin",
+                        "Increased plasma fibrinogen"
+                    ],
+                    "answer": 0,
+                    "explanation": "Thrombocytopenia reduces platelet availability, increasing bleeding and bruising risk."
+                },
+                {
+                    "id": "hap-14",
+                    "question": "What is erythrocytosis?",
+                    "options": [
+                        "Abnormal increase in red blood cell count/mass",
+                        "Premature lysis of erythrocytes",
+                        "Deficiency of intrinsic factor",
+                        "Presence of nucleated leukocytes"
+                    ],
+                    "answer": 0,
+                    "explanation": "Erythrocytosis (polycythemia) raises RBC count and hematocrit, increasing blood viscosity."
+                },
+                {
+                    "id": "hap-15",
+                    "question": "What is the normal lifespan of RBCs?",
+                    "options": [
+                        "About 120 days",
+                        "About 7–10 days",
+                        "About 24 hours",
+                        "About 1–2 years"
+                    ],
+                    "answer": 0,
+                    "explanation": "Human erythrocytes circulate for roughly 120 days before senescent cells are cleared by macrophages in the spleen and liver."
+                },
+                {
+                    "id": "hap-16",
+                    "question": "What is the normal haemoglobin level in adult males?",
+                    "options": [
+                        "Approximately 13.5–17.5 g/dL",
+                        "Approximately 6.0–8.0 g/dL",
+                        "Approximately 20.0–24.0 g/dL",
+                        "Approximately 2.0–4.0 g/dL"
+                    ],
+                    "answer": 0,
+                    "explanation": "Adult male reference ranges are typically around 13.5–17.5 g/dL (slightly higher than adult females due to androgen-driven erythropoiesis)."
+                },
+                {
+                    "id": "hap-17",
+                    "question": "What is ESR?",
+                    "options": [
+                        "Erythrocyte sedimentation rate, speed at which RBCs settle in a tube",
+                        "End-systolic ratio of ventricular volume",
+                        "External sphincter reflex",
+                        "Enzyme substrate reaction"
+                    ],
+                    "answer": 0,
+                    "explanation": "ESR is a non-specific hematologic test measuring RBC fall rate over one hour; it rises with inflammation and acute-phase proteins."
+                },
+                {
+                    "id": "hap-18",
+                    "question": "What is the organ of Corti?",
+                    "options": [
+                        "Spiral sensory organ of hearing inside the cochlea",
+                        "Vestibular macula detecting linear acceleration",
+                        "Olfactory epithelium in the nasal roof",
+                        "Lens suspensory ligament"
+                    ],
+                    "answer": 0,
+                    "explanation": "Located on the basilar membrane, the organ of Corti contains hair cells that transduce sound vibrations into nerve impulses."
+                },
+                {
+                    "id": "hap-19",
+                    "question": "What is the function of the anterior root of a spinal nerve?",
+                    "options": [
+                        "Carries motor (efferent) fibers out of the spinal cord",
+                        "Carries sensory (afferent) fibers into the cord",
+                        "Secretes cerebrospinal fluid",
+                        "Anchors the dura mater to vertebrae"
+                    ],
+                    "answer": 0,
+                    "explanation": "The ventral (anterior) root is motor, whereas the dorsal (posterior) root carries sensory axons."
+                },
+                {
+                    "id": "hap-20",
+                    "question": "What is the corpus luteum?",
+                    "options": [
+                        "Temporary endocrine structure in the ovary after ovulation secreting progesterone",
+                        "Outer fibrous capsule of the testis",
+                        "Site of oocyte maturation in the fallopian tube",
+                        "Hormone-storing lobe of the neurohypophysis"
+                    ],
+                    "answer": 0,
+                    "explanation": "After LH triggers ovulation, the ruptured follicle transforms into the corpus luteum, mainly secreting progesterone (and estrogen)."
+                },
+                {
+                    "id": "hap-21",
+                    "question": "What is gigantism? Mention its cause.",
+                    "options": [
+                        "Excessive body growth before epiphyseal closure, caused by excess GH",
+                        "Stunted growth in adults from iodine deficiency",
+                        "Loss of peripheral vision from optic neuritis",
+                        "Autoimmune destruction of thyroid follicles"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hypersecretion of growth hormone (usually from a pituitary adenoma) before epiphyseal fusion produces gigantism."
+                },
+                {
+                    "id": "hap-22",
+                    "question": "What is Graves' disease?",
+                    "options": [
+                        "Autoimmune hyperthyroidism caused by TSH-receptor stimulating antibodies",
+                        "Hypoparathyroidism causing tetany",
+                        "Adrenal cortex insufficiency",
+                        "Insulin-dependent juvenile diabetes"
+                    ],
+                    "answer": 0,
+                    "explanation": "Graves' disease is the most common cause of thyrotoxicosis, often presenting with diffuse goiter and exophthalmos."
+                },
+                {
+                    "id": "hap-23",
+                    "question": "What is diabetes insipidus?",
+                    "options": [
+                        "Polyuria and polydipsia from ADH deficiency or renal resistance",
+                        "Hyperglycemia due to insulin lack",
+                        "Glucosuria from elevated renal threshold",
+                        "Ketosis from prolonged fasting"
+                    ],
+                    "answer": 0,
+                    "explanation": "Diabetes insipidus causes large volumes of dilute urine without elevated blood glucose."
+                },
+                {
+                    "id": "hap-24",
+                    "question": "What is the functional unit of the kidney?",
+                    "options": [
+                        "Nephron",
+                        "Islet of Langerhans",
+                        "Alveolus",
+                        "Sarcomere"
+                    ],
+                    "answer": 0,
+                    "explanation": "Each nephron (glomerulus plus renal tubule) filters blood, reabsorbs solutes, and secretes waste to form urine."
+                },
+                {
+                    "id": "hap-25",
+                    "question": "What is haematuria?",
+                    "options": [
+                        "Presence of red blood cells (blood) in the urine",
+                        "Presence of glucose in the urine",
+                        "Excessive bilirubin in bile",
+                        "Painful swallowing"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hematuria can be microscopic or gross and indicates bleeding anywhere along the urinary tract."
+                },
+                {
+                    "id": "hap-26",
+                    "question": "What is ptyalin?",
+                    "options": [
+                        "Salivary amylase, initiating starch digestion in the mouth",
+                        "Gastric protease activating pepsinogen",
+                        "Pancreatic lipase emulsifying fats",
+                        "Bile salt transporting cholesterol"
+                    ],
+                    "answer": 0,
+                    "explanation": "Ptyalin is the traditional name for alpha-amylase secreted by salivary glands."
+                },
+                {
+                    "id": "hap-27",
+                    "question": "What is the pacemaker of the heart?",
+                    "options": [
+                        "Sinoatrial (SA) node",
+                        "Atrioventricular (AV) node",
+                        "Bundle of His",
+                        "Purkinje fibers"
+                    ],
+                    "answer": 0,
+                    "explanation": "The SA node in the right atrium has the fastest intrinsic depolarization rate, setting the normal heart rate."
+                },
+                {
+                    "id": "hap-28",
+                    "question": "What is the voice box?",
+                    "options": [
+                        "Larynx",
+                        "Pharynx",
+                        "Epiglottis",
+                        "Bronchiole"
+                    ],
+                    "answer": 0,
+                    "explanation": "The larynx houses the vocal cords and connects the laryngopharynx to the trachea."
+                },
+                {
+                    "id": "hap-29",
+                    "question": "What are taste buds?",
+                    "options": [
+                        "Chemoreceptor clusters on the tongue for gustation",
+                        "Mechanoreceptors in the dermis",
+                        "Photoreceptors in the choroid",
+                        "Baroreceptors in the aortic arch"
+                    ],
+                    "answer": 0,
+                    "explanation": "Taste buds contain gustatory receptor cells that detect sweet, salty, sour, bitter, and umami tastants."
+                },
+                {
+                    "id": "hap-30",
+                    "question": "Define vital capacity.",
+                    "options": [
+                        "Maximal air exhaled after maximal inhalation (IRV + TV + ERV)",
+                        "Air remaining in lungs after maximal expiration",
+                        "Air moved during quiet breathing",
+                        "Total lung volume including residual air"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vital capacity equals inspiratory reserve volume + tidal volume + expiratory reserve volume."
+                },
+                {
+                    "id": "hap-31",
+                    "question": "Define residual volume.",
+                    "options": [
+                        "Volume of air remaining in lungs after maximal forced expiration",
+                        "Volume inspired in one normal breath",
+                        "Additional air inhaled above tidal volume",
+                        "Gas volume in conducting airways"
+                    ],
+                    "answer": 0,
+                    "explanation": "Residual volume (typically ~1.1–1.2 L in adults) prevents alveolar collapse and cannot be measured by simple spirometry."
+                },
+                {
+                    "id": "hap-32",
+                    "question": "Define tidal volume.",
+                    "options": [
+                        "Volume of air inspired or expired during a single quiet breath",
+                        "Maximum volume exhaled in 1 second",
+                        "Reserve air expelled by forced expiration",
+                        "Total capacity of both lungs"
+                    ],
+                    "answer": 0,
+                    "explanation": "Resting tidal volume is about 500 mL in a typical adult."
+                },
+                {
+                    "id": "hap-33",
+                    "question": "Define expiratory reserve volume.",
+                    "options": [
+                        "Maximal extra air exhaled after a normal quiet expiration",
+                        "Air trapped in alveoli at rest",
+                        "Volume of a single quiet inspiration",
+                        "Inspiratory capacity minus tidal volume"
+                    ],
+                    "answer": 0,
+                    "explanation": "ERV represents the additional volume that can be forced out beyond normal end-expiratory level."
+                },
+                {
+                    "id": "hap-34",
+                    "question": "What is dyspnoea?",
+                    "options": [
+                        "Subjective feeling of shortness of breath or labored breathing",
+                        "Cessation of breathing during sleep",
+                        "Rapid, shallow breathing without effort",
+                        "Coughing up frank blood"
+                    ],
+                    "answer": 0,
+                    "explanation": "Dyspnoea is the clinical symptom of breathlessness or respiratory discomfort."
+                },
+                {
+                    "id": "hap-35",
+                    "question": "What is hypoxia?",
+                    "options": [
+                        "Inadequate oxygen supply to tissues",
+                        "Elevated arterial carbon dioxide",
+                        "Excessive blood pH above 7.45",
+                        "Complete absence of airway airflow"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hypoxia refers to low tissue oxygenation (distinct from hypoxemia, which specifically denotes low arterial oxygen tension)."
+                },
+                {
+                    "id": "hap-36",
+                    "question": "What is glaucoma?",
+                    "options": [
+                        "Optic neuropathy usually linked to elevated intraocular pressure",
+                        "Clouding of the crystalline lens",
+                        "Detachment of the fovea centralis",
+                        "Inflammation of the lacrimal sac"
+                    ],
+                    "answer": 0,
+                    "explanation": "Glaucoma damages retinal ganglion cells and the optic nerve, typically causing progressive peripheral vision loss."
+                },
+                {
+                    "id": "hap-37",
+                    "question": "What is myopia?",
+                    "options": [
+                        "Nearsightedness; light focuses in front of the retina",
+                        "Farsightedness; light focuses behind the retina",
+                        "Age-related loss of accommodation",
+                        "Uneven corneal curvature"
+                    ],
+                    "answer": 0,
+                    "explanation": "Myopia is commonly corrected with concave (diverging) lenses."
+                },
+                {
+                    "id": "hap-38",
+                    "question": "What is hypermetropia?",
+                    "options": [
+                        "Farsightedness (hyperopia); light focuses behind the retina",
+                        "Nearsightedness corrected by concave lenses",
+                        "Clouded vitreous humor",
+                        "Loss of color vision"
+                    ],
+                    "answer": 0,
+                    "explanation": "Hypermetropia is typically corrected with convex (converging) lenses."
+                },
+                {
+                    "id": "hap-39",
+                    "question": "What is reflex action?",
+                    "options": [
+                        "Rapid, involuntary, stereotyped response to a stimulus via a reflex arc",
+                        "Voluntary motor plan initiated by prefrontal cortex",
+                        "Slow hormonal feedback loop",
+                        "Conscious memory recall"
+                    ],
+                    "answer": 0,
+                    "explanation": "Reflexes operate rapidly—often at the spinal level—to protect the body before conscious processing completes."
+                },
+                {
+                    "id": "hap-40",
+                    "question": "What is cardiac output?",
+                    "options": [
+                        "Volume of blood pumped by each ventricle per minute (HR × SV)",
+                        "Pressure inside the aorta during diastole",
+                        "Total blood volume in systemic veins",
+                        "Fraction of end-diastolic volume ejected"
+                    ],
+                    "answer": 0,
+                    "explanation": "Cardiac output equals heart rate multiplied by stroke volume (roughly 5 L/min at rest)."
+                }
+            ]
         },
         {
-          "id": "pc-05",
-          "question": "What is the role of citric acid in the limit test for iron?",
-          "options": ["Acts as oxidizing agent", "Prevents precipitation of iron as hydroxide", "Forms purple color directly", "Acidifies the gas"],
-          "answer": 1,
-          "explanation": "Citric acid complexes with iron so it stays soluble when ammonia is added to make the solution alkaline."
-        },
-        {
-          "id": "pc-06",
-          "question": "Which titration method uses EDTA as the titrant to determine metal ions like calcium and magnesium?",
-          "options": ["Redox titration", "Complexometric titration", "Non-aqueous titration", "Acid-base titration"],
-          "answer": 1,
-          "explanation": "EDTA forms stable 1:1 chelate complexes with polyvalent metal ions in complexometric titrations."
-        },
-        {
-          "id": "pc-07",
-          "question": "Which indicator is commonly used in the assay of calcium gluconate with EDTA?",
-          "options": ["Methyl orange", "Mordant black II (Eriochrome Black T)", "Starch mucilage", "Phenol red"],
-          "answer": 1,
-          "explanation": "Mordant black II (Eriochrome Black T) changes from wine red to pure blue at the EDTA complexometric endpoint."
-        },
-        {
-          "id": "pc-08",
-          "question": "Non-aqueous titrations are primarily used to assay which class of drugs?",
-          "options": ["Strong inorganic acids", "Weakly basic or acidic organic drugs", "Alkali chlorides", "Inert gases"],
-          "answer": 1,
-          "explanation": "Glacial acetic acid and perchloric acid allow sharp endpoints for very weak bases that cannot be titrated in water."
-        },
-        {
-          "id": "pc-09",
-          "question": "Which compound is commonly used as an inorganic dental anticaries agent?",
-          "options": ["Sodium fluoride", "Magnesium oxide", "Barium sulphate", "Copper sulphate"],
-          "answer": 0,
-          "explanation": "Sodium fluoride strengthens tooth enamel by forming acid-resistant fluorapatite crystals."
-        },
-        {
-          "id": "pc-10",
-          "question": "What is the main pharmaceutical use of barium sulphate (BaSO4)?",
-          "options": ["Antacid", "Radiopaque contrast medium", "Astringent", "Emetic"],
-          "answer": 1,
-          "explanation": "Insoluble barium sulphate absorbs X-rays and is used as a contrast meal for gastrointestinal radiography."
-        },
-        {
-          "id": "pc-11",
-          "question": "A buffer solution resists changes in pH upon addition of small amounts of acid or base. Which equation calculates buffer pH?",
-          "options": ["Stokes' equation", "Henderson-Hasselbalch equation", "Noyes-Whitney equation", "Arrhenius equation"],
-          "answer": 1,
-          "explanation": "The Henderson-Hasselbalch equation relates pH, pKa, and the ratio of conjugate base to weak acid."
-        },
-        {
-          "id": "pc-12",
-          "question": "Which inorganic compound is used as a saline cathartic (osmotic laxative)?",
-          "options": ["Aluminium hydroxide", "Magnesium sulphate (Epsom salt)", "Silver nitrate", "Zinc oxide"],
-          "answer": 1,
-          "explanation": "Magnesium sulphate draws water into the intestinal lumen by osmosis, stimulating bowel evacuation."
-        },
-        {
-          "id": "pc-13",
-          "question": "Which compound is known chemically as 'baking soda' and acts as a systemic antacid?",
-          "options": ["Sodium carbonate", "Sodium bicarbonate", "Calcium carbonate", "Potassium citrate"],
-          "answer": 1,
-          "explanation": "Sodium bicarbonate (NaHCO3) rapidly neutralizes gastric HCl and is absorbed systemically."
-        },
-        {
-          "id": "pc-14",
-          "question": "Why is aluminium hydroxide often combined with magnesium trisilicate in antacid formulations?",
-          "options": ["To increase bitterness", "To balance constipation and diarrhea side effects", "To act as a sedative", "To lower shelf life"],
-          "answer": 1,
-          "explanation": "Aluminium salts cause constipation while magnesium salts cause laxation; combining them balances bowel motility."
-        },
-        {
-          "id": "pc-15",
-          "question": "Which heterocyclic ring is present in the antihistamine drug diphenhydramine or the sedative phenobarbitone?",
-          "options": ["Pyrimidine (barbituric acid)", "Indole", "Thiophene", "Furan"],
-          "answer": 0,
-          "explanation": "Barbiturates such as phenobarbitone are derivatives of pyrimidine-2,4,6-trione (barbituric acid)."
-        },
-        {
-          "id": "pc-16",
-          "question": "Which heteroatom is present in a five-membered pyridine-like ring called pyrrole?",
-          "options": ["Oxygen", "Sulfur", "Nitrogen", "Phosphorus"],
-          "answer": 2,
-          "explanation": "Pyrrole is a five-membered aromatic heterocycle containing one nitrogen atom."
-        },
-        {
-          "id": "pc-17",
-          "question": "Which drug is classified as a topical antimicrobial and astringent containing silver?",
-          "options": ["Silver nitrate", "Ferrous sulphate", "Sodium citrate", "Calcium lactate"],
-          "answer": 0,
-          "explanation": "Silver nitrate precipitates bacterial proteins and acts as an antiseptic/astringent (e.g., prophylaxis of ophthalmia)."
-        },
-        {
-          "id": "pc-18",
-          "question": "Which primary standard is used to standardize potassium permanganate (KMnO4) solutions?",
-          "options": ["Sodium hydroxide", "Oxalic acid", "Hydrochloric acid", "Acetic acid"],
-          "answer": 1,
-          "explanation": "Oxalic acid in hot dilute sulphuric acid is the classic primary standard for redox titration against KMnO4."
-        },
-        {
-          "id": "pc-19",
-          "question": "Which medicinal gas is stored in cylinders painted black with a white shoulder?",
-          "options": ["Nitrous oxide", "Carbon dioxide", "Oxygen", "Cyclopropane"],
-          "answer": 2,
-          "explanation": "Under medical gas color coding, oxygen cylinders have a black body and white shoulder."
-        },
-        {
-          "id": "pc-20",
-          "question": "What is the chemical formula of Boric acid, used as a mild ophthalmic antiseptic?",
-          "options": ["H2BO3", "H3BO3", "HBO2", "Na2B4O7"],
-          "answer": 1,
-          "explanation": "Boric acid (orthoboric acid) has the molecular formula H3BO3."
+            "id": "social-pharmacy",
+            "name": "Social Pharmacy",
+            "code": "ER20-15T",
+            "questions": [
+                {
+                    "id": "sp-01",
+                    "question": "Surgical sterilisation is an example of:",
+                    "options": [
+                        "Natural family planning",
+                        "Barrier method of contraception",
+                        "Permanent birth control",
+                        "Emergency contraception"
+                    ],
+                    "answer": 2,
+                    "explanation": "Surgical sterilisation (such as tubectomy or vasectomy) is a permanent method of contraception."
+                },
+                {
+                    "id": "sp-02",
+                    "question": "Which of the following statements are true regarding OPVs?",
+                    "options": [
+                        "Salk & Sabin are Polio vaccines",
+                        "Sabin is a live attenuated Polio vaccine",
+                        "Salk is an inactive polio vaccine",
+                        "All of the above"
+                    ],
+                    "answer": 3,
+                    "explanation": "Both Salk (inactivated/IPV) and Sabin (oral live attenuated/OPV) are polio vaccines; strictly speaking OPV refers to Sabin, though exam keys commonly mark all of the above."
+                },
+                {
+                    "id": "sp-03",
+                    "question": "Active immunity may be gained by:",
+                    "options": [
+                        "Natural infection",
+                        "Vaccination",
+                        "Toxoids",
+                        "All of the above"
+                    ],
+                    "answer": 3,
+                    "explanation": "Active immunity develops when the host's immune system produces antibodies after natural infection, vaccination, or toxoid exposure."
+                },
+                {
+                    "id": "sp-04",
+                    "question": "Most important fertility reduction practice is:",
+                    "options": [
+                        "Oral contraception",
+                        "Vasectomy",
+                        "Breast feeding",
+                        "Abortion"
+                    ],
+                    "answer": 2,
+                    "explanation": "Exclusive breastfeeding (lactational amenorrhea) suppresses ovulation and is widely highlighted in public health as a key natural fertility-limiting practice."
+                },
+                {
+                    "id": "sp-05",
+                    "question": "Breast feeding is not recommended for mothers who have / are suffering from:",
+                    "options": [
+                        "Hepatitis",
+                        "Untreated T.B.",
+                        "Diabetes",
+                        "HIV"
+                    ],
+                    "answer": 3,
+                    "explanation": "In settings where safe alternatives are available, HIV-positive mothers are advised against breastfeeding to prevent vertical transmission."
+                },
+                {
+                    "id": "sp-06",
+                    "question": "Following components can change population, except:",
+                    "options": [
+                        "Birth",
+                        "Death",
+                        "Migration",
+                        "Morbidity"
+                    ],
+                    "answer": 3,
+                    "explanation": "Population size is directly changed by fertility (births), mortality (deaths), and migration; morbidity refers to illness rate."
+                },
+                {
+                    "id": "sp-07",
+                    "question": "Full form of SARS:",
+                    "options": [
+                        "Severe acute respiratory syndrome",
+                        "Severe acute respiratory symptoms",
+                        "Severe actual respiratory symptoms",
+                        "All of these"
+                    ],
+                    "answer": 0,
+                    "explanation": "SARS stands for Severe Acute Respiratory Syndrome."
+                },
+                {
+                    "id": "sp-08",
+                    "question": "Severe acute respiratory syndrome (SARS) is a serious form of:",
+                    "options": [
+                        "Blindness",
+                        "Pneumonia",
+                        "Cancer",
+                        "AIDS"
+                    ],
+                    "answer": 1,
+                    "explanation": "SARS is a viral respiratory illness that can progress to severe pneumonia and acute respiratory distress."
+                },
+                {
+                    "id": "sp-09",
+                    "question": "Which one of the following is the main target of family welfare programs?",
+                    "options": [
+                        "Couples in the fertile age",
+                        "Children below 12 yrs",
+                        "Woman after fertile age",
+                        "All of these"
+                    ],
+                    "answer": 0,
+                    "explanation": "Family welfare and contraception programs primarily target eligible couples in the reproductive (fertile) age group."
+                },
+                {
+                    "id": "sp-10",
+                    "question": "Which of the following vitamins is not water soluble?",
+                    "options": [
+                        "Vit-C",
+                        "Vit-B1, B2",
+                        "Vit-B3, B4",
+                        "Vit-D"
+                    ],
+                    "answer": 3,
+                    "explanation": "Vitamin D is fat-soluble (along with A, E, and K), whereas B-complex vitamins and vitamin C are water-soluble."
+                },
+                {
+                    "id": "sp-11",
+                    "question": "Vitamin K is also known as:",
+                    "options": [
+                        "Ascorbic acid",
+                        "Cyanocobalamin",
+                        "Pyridoxine",
+                        "Phytonadione"
+                    ],
+                    "answer": 3,
+                    "explanation": "Phytonadione (phytomenadione) is Vitamin K1, essential for blood coagulation."
+                },
+                {
+                    "id": "sp-12",
+                    "question": "Which one of these is not a mental disease?",
+                    "options": [
+                        "Paranoia",
+                        "Mania",
+                        "Schizophrenia",
+                        "Arrhythmia"
+                    ],
+                    "answer": 3,
+                    "explanation": "Arrhythmia is an irregular heartbeat (cardiac rhythm disorder), not a psychiatric illness."
+                },
+                {
+                    "id": "sp-13",
+                    "question": "The public health means:",
+                    "options": [
+                        "Physical and social health",
+                        "Mental and spiritual health",
+                        "Both a and b",
+                        "None of these"
+                    ],
+                    "answer": 2,
+                    "explanation": "Public health aims to protect and improve overall population health across physical, mental, social, and spiritual dimensions."
+                },
+                {
+                    "id": "sp-14",
+                    "question": "Followings are the WHO's sustainable development goals except:",
+                    "options": [
+                        "No poverty",
+                        "Morbidity",
+                        "Good health and well being",
+                        "Zero hunger"
+                    ],
+                    "answer": 1,
+                    "explanation": "Morbidity is an epidemiological indicator of disease, not a UN/WHO Sustainable Development Goal."
+                },
+                {
+                    "id": "sp-15",
+                    "question": "The disease that affects the immunity system is:",
+                    "options": [
+                        "Leprosy",
+                        "AIDS",
+                        "Cancer",
+                        "Polio"
+                    ],
+                    "answer": 1,
+                    "explanation": "HIV/AIDS destroys CD4+ T lymphocytes, directly impairing the immune system."
+                },
+                {
+                    "id": "sp-16",
+                    "question": "Air pollution causes:",
+                    "options": [
+                        "Global warming",
+                        "Respiratory diseases",
+                        "Soil erosion",
+                        "Diabetes"
+                    ],
+                    "answer": 1,
+                    "explanation": "Inhaled pollutants trigger airway inflammation, asthma, COPD, and other respiratory diseases."
+                },
+                {
+                    "id": "sp-17",
+                    "question": "The following nutrient is most important for healthy vision:",
+                    "options": [
+                        "Vitamin K",
+                        "Iron",
+                        "Calcium",
+                        "Vitamin A"
+                    ],
+                    "answer": 3,
+                    "explanation": "Vitamin A (retinol) is required to form rhodopsin in the retina and prevent night blindness."
+                },
+                {
+                    "id": "sp-18",
+                    "question": "Genetically Modified foods:",
+                    "options": [
+                        "More nutritious",
+                        "More tasty",
+                        "Cheaper",
+                        "All of these"
+                    ],
+                    "answer": 3,
+                    "explanation": "GM crops are engineered for traits such as improved nutritional profile, shelf life/taste, and agronomic efficiency."
+                },
+                {
+                    "id": "sp-19",
+                    "question": "The services provided by public health pharmacists to achieve health are:",
+                    "options": [
+                        "Promotive",
+                        "Rehabilitative",
+                        "Preventive",
+                        "All of the above"
+                    ],
+                    "answer": 3,
+                    "explanation": "Public health pharmacists contribute across promotive, preventive, curative, and rehabilitative care."
+                },
+                {
+                    "id": "sp-20",
+                    "question": "Trachoma is a serious and contagious disease that affects:",
+                    "options": [
+                        "Eyes",
+                        "Lungs",
+                        "Liver",
+                        "Sex organ"
+                    ],
+                    "answer": 0,
+                    "explanation": "Trachoma is a bacterial conjunctival infection caused by Chlamydia trachomatis affecting the eyes."
+                },
+                {
+                    "id": "sp-21",
+                    "question": "Bacteriostatic:",
+                    "options": [
+                        "Kills the virus",
+                        "Inhibit the growth of fungi",
+                        "Kills the bacteria",
+                        "Inhibit the growth of bacteria"
+                    ],
+                    "answer": 3,
+                    "explanation": "Bacteriostatic agents arrest or inhibit bacterial multiplication rather than directly killing them."
+                },
+                {
+                    "id": "sp-22",
+                    "question": "The health promotional activities include:",
+                    "options": [
+                        "Inadequate health system",
+                        "Poor environment",
+                        "Unhealthy life style",
+                        "Information, education, communication"
+                    ],
+                    "answer": 3,
+                    "explanation": "Information, Education, and Communication (IEC) is a core pillar of health promotion."
+                },
+                {
+                    "id": "sp-23",
+                    "question": "The full form of the ELISA test is:",
+                    "options": [
+                        "Enzyme Linked Immunosorbent Assay",
+                        "Enzyme Linked Isolation Salute Assay",
+                        "Energy Linked Isolate Solvent Assay",
+                        "None"
+                    ],
+                    "answer": 0,
+                    "explanation": "ELISA stands for Enzyme-Linked Immunosorbent Assay."
+                },
+                {
+                    "id": "sp-24",
+                    "question": "NHP stands for:",
+                    "options": [
+                        "Numeric Health Policy",
+                        "Non Health Policy",
+                        "Neonatal Health Policy",
+                        "National Health Policy"
+                    ],
+                    "answer": 3,
+                    "explanation": "NHP stands for National Health Policy."
+                },
+                {
+                    "id": "sp-25",
+                    "question": "Products derived from food sources with extra health benefits in addition to the basic nutritional value found in foods are known as:",
+                    "options": [
+                        "Adulterants",
+                        "Vitamins",
+                        "Nutraceuticals",
+                        "Dietary supplements"
+                    ],
+                    "answer": 2,
+                    "explanation": "Nutraceuticals are food-derived products providing physiological or health benefits beyond basic nutrition."
+                },
+                {
+                    "id": "sp-26",
+                    "question": "National AIDS Control program was launched in India in:",
+                    "options": [
+                        "1978",
+                        "1992",
+                        "1951",
+                        "1974"
+                    ],
+                    "answer": 1,
+                    "explanation": "India's first National AIDS Control Programme (NACP-I) was launched in 1992."
+                },
+                {
+                    "id": "sp-27",
+                    "question": "Entamoeba histolytica is the causative organism of:",
+                    "options": [
+                        "Typhoid",
+                        "Cholera",
+                        "Plague",
+                        "Amoebiasis"
+                    ],
+                    "answer": 3,
+                    "explanation": "Entamoeba histolytica is a protozoan parasite causing amoebiasis (amoebic dysentery)."
+                },
+                {
+                    "id": "sp-28",
+                    "question": "Which one of the following cancers does not form solid neoplasm?",
+                    "options": [
+                        "Leukemia",
+                        "Lymphoma",
+                        "Lipoma",
+                        "Sarcoma"
+                    ],
+                    "answer": 0,
+                    "explanation": "Leukemia is a hematologic (blood/bone marrow) malignancy and typically does not form a solid tumor mass."
+                },
+                {
+                    "id": "sp-29",
+                    "question": "DOT is a national program to address:",
+                    "options": [
+                        "Malaria",
+                        "Filaria",
+                        "Tuberculosis",
+                        "Japanese Encephalitis"
+                    ],
+                    "answer": 2,
+                    "explanation": "DOTS (Directly Observed Treatment, Short-course) is a core strategy for tuberculosis control."
+                },
+                {
+                    "id": "sp-30",
+                    "question": "Causative agent for Ebola virus disease (EVD) belongs to which family of virus?",
+                    "options": [
+                        "Paramyxoviridae",
+                        "Coronaviridae",
+                        "Herpesviridae",
+                        "Filoviridae"
+                    ],
+                    "answer": 3,
+                    "explanation": "Ebolaviruses belong to the family Filoviridae."
+                },
+                {
+                    "id": "sp-31",
+                    "question": "Which organization released the first indigenously made COVID vaccine in India?",
+                    "options": [
+                        "Bharat Biotech",
+                        "Cipla",
+                        "Serum Institute of India",
+                        "Pfizer"
+                    ],
+                    "answer": 0,
+                    "explanation": "Bharat Biotech developed Covaxin (BBV152), India's first indigenous COVID-19 vaccine."
+                },
+                {
+                    "id": "sp-32",
+                    "question": "Milk is a poor source of:",
+                    "options": [
+                        "Calcium",
+                        "Protein",
+                        "Carbohydrate",
+                        "Vitamin C"
+                    ],
+                    "answer": 3,
+                    "explanation": "Milk is rich in calcium, protein, and lactose, but contains negligible Vitamin C."
+                },
+                {
+                    "id": "sp-33",
+                    "question": "Leprosy is also called:",
+                    "options": [
+                        "Hartmann's disease",
+                        "Hanson's disease",
+                        "Humprey's disease",
+                        "Harry's disease"
+                    ],
+                    "answer": 1,
+                    "explanation": "Leprosy is also known as Hansen's disease (spelled Hanson's in the option set), named after Gerhard Armauer Hansen."
+                },
+                {
+                    "id": "sp-34",
+                    "question": "Filariasis is a ______ disease:",
+                    "options": [
+                        "Bacterial",
+                        "Viral",
+                        "Protozoal",
+                        "Parasitic"
+                    ],
+                    "answer": 3,
+                    "explanation": "Lymphatic filariasis is a parasitic disease caused by filarial nematodes (e.g., Wuchereria bancrofti)."
+                },
+                {
+                    "id": "sp-35",
+                    "question": "Define Incubation Period.",
+                    "options": [
+                        "Time between exposure to a pathogen and onset of symptoms",
+                        "Duration of antibiotic treatment",
+                        "Time required for a vaccine to expire",
+                        "Period of quarantine after recovery"
+                    ],
+                    "answer": 0,
+                    "explanation": "The incubation period is the interval between pathogen entry/exposure and the appearance of the first clinical signs or symptoms."
+                },
+                {
+                    "id": "sp-36",
+                    "question": "Define Outbreak.",
+                    "options": [
+                        "Permanent eradication of a disease",
+                        "Sudden rise in disease cases above expected levels in a localized area",
+                        "Routine annual vaccination drive",
+                        "Global spread of a new pathogen"
+                    ],
+                    "answer": 1,
+                    "explanation": "An outbreak is an occurrence of disease cases in excess of normal expectancy, typically in a specific place and time."
+                },
+                {
+                    "id": "sp-37",
+                    "question": "Define Host.",
+                    "options": [
+                        "A sterile laboratory medium",
+                        "An organism that harbors another organism (parasite or pathogen)",
+                        "A chemical disinfectant",
+                        "A vector-free environment"
+                    ],
+                    "answer": 1,
+                    "explanation": "A host is a living organism capable of harboring and supporting a parasite, virus, or other infectious agent."
+                },
+                {
+                    "id": "sp-38",
+                    "question": "Define Demography.",
+                    "options": [
+                        "Study of drug pricing and reimbursement",
+                        "Statistical study of human populations and their dynamics",
+                        "Classification of medicinal plants",
+                        "Analysis of hospital waste"
+                    ],
+                    "answer": 1,
+                    "explanation": "Demography is the statistical study of human populations, including size, density, age structure, births, deaths, and migration."
+                },
+                {
+                    "id": "sp-39",
+                    "question": "Define Micronutrients.",
+                    "options": [
+                        "Macromolecules providing primary calories",
+                        "Essential nutrients required in small amounts, such as vitamins and minerals",
+                        "Synthetic preservatives",
+                        "Dietary fibers only"
+                    ],
+                    "answer": 1,
+                    "explanation": "Micronutrients are vitamins and trace minerals required in small quantities for normal metabolism and health."
+                },
+                {
+                    "id": "sp-40",
+                    "question": "Define Pharmacoeconomics.",
+                    "options": [
+                        "Branch of economics evaluating costs and outcomes of pharmaceutical products and services",
+                        "Study of drug absorption and excretion",
+                        "Pricing of raw glass packaging",
+                        "Taxation of retail pharmacies"
+                    ],
+                    "answer": 0,
+                    "explanation": "Pharmacoeconomics compares the costs and health/clinical outcomes of drug therapies to guide resource allocation."
+                },
+                {
+                    "id": "sp-41",
+                    "question": "Define Cost Effectiveness Analysis.",
+                    "options": [
+                        "Comparing only purchase price ignoring outcomes",
+                        "Evaluating costs against measurable clinical outcomes expressed in natural units",
+                        "Converting all outcomes strictly into monetary units",
+                        "Auditing pharmacy inventory shrinkage"
+                    ],
+                    "answer": 1,
+                    "explanation": "Cost-effectiveness analysis (CEA) compares intervention costs with health outcomes measured in natural units (e.g., cost per life-year gained)."
+                },
+                {
+                    "id": "sp-42",
+                    "question": "Define Prophylaxis.",
+                    "options": [
+                        "Measures taken to prevent disease or infection",
+                        "Surgical removal of necrotic tissue",
+                        "Post-mortem disease investigation",
+                        "Therapeutic drug monitoring"
+                    ],
+                    "answer": 0,
+                    "explanation": "Prophylaxis refers to preventive measures (such as vaccines or chemoprophylaxis) used to ward off disease."
+                },
+                {
+                    "id": "sp-43",
+                    "question": "Define Anorexia.",
+                    "options": [
+                        "Excessive thirst",
+                        "Loss or decrease of appetite",
+                        "Involuntary muscle tremor",
+                        "Elevated blood bilirubin"
+                    ],
+                    "answer": 1,
+                    "explanation": "Anorexia is a reduced desire to eat or loss of appetite (distinct from the psychiatric disorder anorexia nervosa)."
+                },
+                {
+                    "id": "sp-44",
+                    "question": "Define Surveillance.",
+                    "options": [
+                        "Continuous, systematic collection, analysis, and interpretation of health data",
+                        "One-time census during elections",
+                        "Dispensing controlled narcotics",
+                        "Sterilization of surgical instruments"
+                    ],
+                    "answer": 0,
+                    "explanation": "Public health surveillance is ongoing collection, analysis, and dissemination of health data to guide control actions."
+                },
+                {
+                    "id": "sp-45",
+                    "question": "Define Vaccine.",
+                    "options": [
+                        "Biological preparation that stimulates active immunity against a pathogen",
+                        "Broad-spectrum bactericidal antibiotic",
+                        "Intravenous electrolyte replacement",
+                        "Antipyretic analgesic"
+                    ],
+                    "answer": 0,
+                    "explanation": "A vaccine is an antigenic biological preparation that trains the immune system to recognize and defend against a specific pathogen."
+                },
+                {
+                    "id": "sp-46",
+                    "question": "Define Social Pharmacy.",
+                    "options": [
+                        "Discipline examining social, behavioral, economic, and public health aspects of pharmacy",
+                        "Industrial synthesis of polymers",
+                        "Veterinary surgery",
+                        "Cosmetic fragrance formulation"
+                    ],
+                    "answer": 0,
+                    "explanation": "Social pharmacy studies the interplay between medicines, health systems, society, patient behavior, and public health."
+                },
+                {
+                    "id": "sp-47",
+                    "question": "Define Nutraceuticals.",
+                    "options": [
+                        "Food-derived products offering health or medical benefits beyond basic nutrition",
+                        "Banned narcotics",
+                        "Industrial solvents",
+                        "Antimicrobial dyes"
+                    ],
+                    "answer": 0,
+                    "explanation": "Nutraceuticals are bioactive food or dietary components that support health or reduce disease risk."
+                },
+                {
+                    "id": "sp-48",
+                    "question": "Full form of SARS is _______.",
+                    "options": [
+                        "Severe Acute Respiratory Syndrome",
+                        "Systemic Acute Renal Syndrome",
+                        "Subacute Respiratory Sepsis",
+                        "Severe Airway Reaction Syndrome"
+                    ],
+                    "answer": 0,
+                    "explanation": "SARS stands for Severe Acute Respiratory Syndrome."
+                },
+                {
+                    "id": "sp-49",
+                    "question": "Full form of CDSCO is _______.",
+                    "options": [
+                        "Central Drugs Standard Control Organisation",
+                        "Council for Drug Safety and Clinical Operations",
+                        "Central Department of Scientific Coordination",
+                        "Committee for Drugs and Surgical Care"
+                    ],
+                    "answer": 0,
+                    "explanation": "CDSCO is India's national regulatory authority for drugs, cosmetics, and medical devices."
+                },
+                {
+                    "id": "sp-50",
+                    "question": "Full form of I.U.D. is _______.",
+                    "options": [
+                        "Intrauterine Device",
+                        "Internal Urethral Dilator",
+                        "Intravascular Unit Dose",
+                        "Integrated Utility Drug"
+                    ],
+                    "answer": 0,
+                    "explanation": "IUD stands for Intrauterine Device, a long-acting reversible contraceptive."
+                },
+                {
+                    "id": "sp-51",
+                    "question": "The primary function of iron is to form _______.",
+                    "options": [
+                        "Hemoglobin",
+                        "Insulin",
+                        "Keratin",
+                        "Melanin"
+                    ],
+                    "answer": 0,
+                    "explanation": "Iron is a core component of hemoglobin (and myoglobin), enabling oxygen transport in blood."
+                },
+                {
+                    "id": "sp-52",
+                    "question": "_______ is the only carbohydrate of animal origin.",
+                    "options": [
+                        "Glycogen",
+                        "Cellulose",
+                        "Amylose",
+                        "Pectin"
+                    ],
+                    "answer": 0,
+                    "explanation": "Glycogen is the primary storage polysaccharide in animals (often called animal starch)."
+                },
+                {
+                    "id": "sp-53",
+                    "question": "_______ is the non-digestible component of carbohydrate.",
+                    "options": [
+                        "Dietary fiber",
+                        "Glucose",
+                        "Maltose",
+                        "Sucrose"
+                    ],
+                    "answer": 0,
+                    "explanation": "Dietary fiber resists digestion by human gastrointestinal enzymes and supports bowel health."
+                },
+                {
+                    "id": "sp-54",
+                    "question": "_______ is caused in infants below 1 year of age due to deficiency of protein.",
+                    "options": [
+                        "Marasmus",
+                        "Rickets",
+                        "Scurvy",
+                        "Goiter"
+                    ],
+                    "answer": 0,
+                    "explanation": "Marasmus is severe protein-energy malnutrition commonly seen in infants under 1 year of age."
+                },
+                {
+                    "id": "sp-55",
+                    "question": "_______ nutrient is most important for healthy vision.",
+                    "options": [
+                        "Vitamin A",
+                        "Vitamin D",
+                        "Vitamin E",
+                        "Vitamin B12"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vitamin A is essential for retinal pigments and normal vision."
+                },
+                {
+                    "id": "sp-56",
+                    "question": "Food that requires more food energy to be digested than the food actually provides, is called _______.",
+                    "options": [
+                        "Negative-calorie food",
+                        "Fortified food",
+                        "Emulsified food",
+                        "Fermented food"
+                    ],
+                    "answer": 0,
+                    "explanation": "In colloquial nutrition terms, foods with very low energy density (like celery) are referred to as negative-calorie foods."
+                },
+                {
+                    "id": "sp-57",
+                    "question": "Mantoux test is done to identify _______.",
+                    "options": [
+                        "Tuberculosis",
+                        "Malaria",
+                        "Dengue",
+                        "Typhoid"
+                    ],
+                    "answer": 0,
+                    "explanation": "The Mantoux tuberculin skin test screens for Mycobacterium tuberculosis infection."
+                },
+                {
+                    "id": "sp-58",
+                    "question": "_______ is an acute systemic disease caused by RNA virus.",
+                    "options": [
+                        "Measles",
+                        "Tetanus",
+                        "Leprosy",
+                        "Cholera"
+                    ],
+                    "answer": 0,
+                    "explanation": "Measles is an acute systemic viral illness caused by a single-stranded RNA paramyxovirus."
+                },
+                {
+                    "id": "sp-59",
+                    "question": "Typhoid is a respiratory infection. [True / False]",
+                    "options": [
+                        "False",
+                        "True"
+                    ],
+                    "answer": 0,
+                    "explanation": "False—typhoid fever is a systemic enteric (feco-oral) infection caused by Salmonella enterica serovar Typhi."
+                },
+                {
+                    "id": "sp-60",
+                    "question": "Bacteria responsible for Leprosy is _______.",
+                    "options": [
+                        "Mycobacterium leprae",
+                        "Mycobacterium tuberculosis",
+                        "Clostridium tetani",
+                        "Vibrio cholerae"
+                    ],
+                    "answer": 0,
+                    "explanation": "Leprosy is caused by Mycobacterium leprae (and Mycobacterium lepromatosis)."
+                },
+                {
+                    "id": "sp-61",
+                    "question": "Causative agent of Diphtheria is _______.",
+                    "options": [
+                        "Corynebacterium diphtheriae",
+                        "Bordetella pertussis",
+                        "Salmonella typhi",
+                        "Neisseria meningitidis"
+                    ],
+                    "answer": 0,
+                    "explanation": "Diphtheria is caused by toxin-producing strains of Corynebacterium diphtheriae."
+                },
+                {
+                    "id": "sp-62",
+                    "question": "Tetanus is a serious bacterial infection caused by _______.",
+                    "options": [
+                        "Clostridium tetani",
+                        "Staphylococcus aureus",
+                        "Treponema pallidum",
+                        "Yersinia pestis"
+                    ],
+                    "answer": 0,
+                    "explanation": "Clostridium tetani produces tetanospasmin, causing painful muscle spasms."
+                },
+                {
+                    "id": "sp-63",
+                    "question": "Causative agent of Tuberculosis is _______.",
+                    "options": [
+                        "Mycobacterium tuberculosis",
+                        "Haemophilus influenzae",
+                        "Streptococcus pneumoniae",
+                        "Legionella pneumophila"
+                    ],
+                    "answer": 0,
+                    "explanation": "Tuberculosis is primarily caused by Mycobacterium tuberculosis."
+                },
+                {
+                    "id": "sp-64",
+                    "question": "Osteomalacia is caused by deficiency of _______.",
+                    "options": [
+                        "Vitamin D",
+                        "Vitamin C",
+                        "Vitamin K",
+                        "Vitamin B1"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vitamin D deficiency impairs bone mineralization, causing rickets in children and osteomalacia in adults."
+                },
+                {
+                    "id": "sp-65",
+                    "question": "Vitamin B12 is also known as _______.",
+                    "options": [
+                        "Cobalamin",
+                        "Riboflavin",
+                        "Niacin",
+                        "Thiamine"
+                    ],
+                    "answer": 0,
+                    "explanation": "Vitamin B12 is cobalamin (commonly cyanocobalamin in supplements)."
+                },
+                {
+                    "id": "sp-66",
+                    "question": "Bird flu is a contagious disease caused by bacteria. [True / False]",
+                    "options": [
+                        "False",
+                        "True"
+                    ],
+                    "answer": 0,
+                    "explanation": "False—avian influenza (bird flu) is caused by influenza A viruses, not bacteria."
+                },
+                {
+                    "id": "sp-67",
+                    "question": "_______ components of food are called bodybuilders.",
+                    "options": [
+                        "Proteins",
+                        "Fats",
+                        "Vitamins",
+                        "Water"
+                    ],
+                    "answer": 0,
+                    "explanation": "Proteins supply amino acids required for tissue growth, repair, and maintenance."
+                },
+                {
+                    "id": "sp-68",
+                    "question": "The WHO's sustainable development goals are _______ and _______.",
+                    "options": [
+                        "No poverty and Zero hunger",
+                        "Inflation and Deflation",
+                        "Urbanization and Privatization",
+                        "Imports and Exports"
+                    ],
+                    "answer": 0,
+                    "explanation": "SDG 1 (No Poverty) and SDG 2 (Zero Hunger) are foundational Sustainable Development Goals aligned with health outcomes."
+                }
+            ]
         }
-      ]
-    },
-    {
-      "id": "pharmacognosy",
-      "name": "Pharmacognosy",
-      "code": "ER20-13T",
-      "questions": [
-        {
-          "id": "pg-01",
-          "question": "Who is regarded as the 'Father of Pharmacognosy' who coined the term in Analecta Pharmacognostica?",
-          "options": ["Hippocrates", "C. A. Seydler", "Galen", "Dioscorides"],
-          "answer": 1,
-          "explanation": "C. A. Seydler introduced the term 'Pharmacognosy' in 1815 in his doctoral thesis Analecta Pharmacognostica."
-        },
-        {
-          "id": "pg-02",
-          "question": "Grouping crude drugs into roots, barks, leaves, flowers, and seeds follows which classification system?",
-          "options": ["Alphabetical", "Morphological", "Chemical", "Pharmacological"],
-          "answer": 1,
-          "explanation": "Morphological classification organizes drugs according to the specific plant part used (organized or unorganized)."
-        },
-        {
-          "id": "pg-03",
-          "question": "Which of the following is an example of an 'unorganized' crude drug?",
-          "options": ["Senna leaf", "Cinnamon bark", "Aloe dried juice", "Clove bud"],
-          "answer": 2,
-          "explanation": "Unorganized drugs lack cellular structure—such as gums, resins, dried juices (aloe), and volatile oils."
-        },
-        {
-          "id": "pg-04",
-          "question": "Mixing exhausted (already extracted) clove buds with genuine clove is an example of what?",
-          "options": ["Sophistication", "Adulteration with exhausted drug", "Natural variation", "Proper drying"],
-          "answer": 1,
-          "explanation": "Adding exhausted drugs devoid of volatile oil or active constituents is a common deliberate adulteration."
-        },
-        {
-          "id": "pg-05",
-          "question": "Which evaluation method checks color, odor, taste, size, and fracture of a crude drug?",
-          "options": ["Organoleptic evaluation", "Microscopic evaluation", "Biological evaluation", "Chemical assay"],
-          "answer": 0,
-          "explanation": "Organoleptic (morphological) evaluation relies on sensory characteristics like odor, taste, shape, and color."
-        },
-        {
-          "id": "pg-06",
-          "question": "Stomatal number and palisade ratio are determined under which evaluation category?",
-          "options": ["Physical", "Microscopic", "Pharmacological", "Sensory"],
-          "answer": 1,
-          "explanation": "Quantitative microscopy measures leaf constants such as stomatal index, vein-islet number, and palisade ratio."
-        },
-        {
-          "id": "pg-07",
-          "question": "What is the purpose of determining total ash and acid-insoluble ash values of crude drugs?",
-          "options": ["Measure volatile oil content", "Detect inorganic impurities like sand and silica", "Measure bitterness", "Check alkaloid potency"],
-          "answer": 1,
-          "explanation": "Acid-insoluble ash specifically quantifies siliceous earthy matter (sand/dirt) contaminating a crude drug."
-        },
-        {
-          "id": "pg-08",
-          "question": "Dragendorff's reagent gives which color precipitate with alkaloids?",
-          "options": ["Green", "Reddish-brown / orange", "Blue", "Violet"],
-          "answer": 1,
-          "explanation": "Dragendorff's reagent (potassium bismuth iodide) yields an orange or reddish-brown precipitate with alkaloids."
-        },
-        {
-          "id": "pg-09",
-          "question": "Which test is specifically used to identify cardiac glycosides by showing a reddish-brown ring at the junction?",
-          "options": ["Keller-Kiliani test", "Biuret test", "Fehling's test", "Million's test"],
-          "answer": 0,
-          "explanation": "The Keller-Kiliani test detects deoxy sugars (digitoxose) present in cardiac glycosides like Digitalis."
-        },
-        {
-          "id": "pg-10",
-          "question": "The Borntrager's test is used for the identification of which class of phytoconstituents?",
-          "options": ["Alkaloids", "Anthraquinone glycosides", "Tannins", "Volatile oils"],
-          "answer": 1,
-          "explanation": "Ammonia produces a pink to cherry-red color in the ammoniacal layer when anthraquinones are present."
-        },
-        {
-          "id": "pg-11",
-          "question": "Which chemical test produces persistent honeycomb-like foam when shaken with water?",
-          "options": ["Foam test for saponins", "Shinoda test", "Mayer's test", "Salkowski test"],
-          "answer": 0,
-          "explanation": "Saponin glycosides lower surface tension and form stable foam lasting 15 minutes when shaken with water."
-        },
-        {
-          "id": "pg-12",
-          "question": "Goldbeater's skin test is a classic confirmatory test for which plant constituent?",
-          "options": ["Resins", "Tannins", "Gums", "Alkaloids"],
-          "answer": 1,
-          "explanation": "Tannins precipitate proteins and tan goldbeater's skin, producing a brownish-black color with ferrous sulphate."
-        },
-        {
-          "id": "pg-13",
-          "question": "Which alkaloid-containing crude drug is obtained from Rauwolfia serpentina and used as an antihypertensive?",
-          "options": ["Atropine", "Reserpine", "Quinine", "Morphine"],
-          "answer": 1,
-          "explanation": "Rauwolfia roots contain the indole alkaloid reserpine, widely studied for hypertension and sedation."
-        },
-        {
-          "id": "pg-14",
-          "question": "Digitalis purpurea leaves belong to which pharmacological category?",
-          "options": ["Laxative", "Cardiotonic", "Antimalarial", "Carminative"],
-          "answer": 1,
-          "explanation": "Digitalis contains cardiac glycosides (digitoxin, gitoxin) that increase the force of myocardial contraction."
-        },
-        {
-          "id": "pg-15",
-          "question": "Which plant family does Senna (Cassia angustifolia) belong to?",
-          "options": ["Solanaceae", "Leguminosae (Fabaceae)", "Umbelliferae", "Liliaceae"],
-          "answer": 1,
-          "explanation": "Senna belongs to the family Leguminosae and contains sennosides A and B used as stimulant laxatives."
-        },
-        {
-          "id": "pg-16",
-          "question": "Clove (Syzygium aromaticum) owes its local anaesthetic and antiseptic properties mainly to which constituent?",
-          "options": ["Menthol", "Eugenol", "Camphor", "Thymol"],
-          "answer": 1,
-          "explanation": "Clove oil contains 70–90% eugenol, widely used in dentistry as an analgesic and antiseptic."
-        },
-        {
-          "id": "pg-17",
-          "question": "Which natural gum is obtained from Astragalus gummifer?",
-          "options": ["Acacia", "Tragacanth", "Guar gum", "Agar"],
-          "answer": 1,
-          "explanation": "Tragacanth is an exudate gum from Astragalus species, containing bassorin (swelling) and tragacanthin (soluble)."
-        },
-        {
-          "id": "pg-18",
-          "question": "Cinchona bark is the natural source of which antimalarial alkaloid?",
-          "options": ["Strychnine", "Quinine", "Ephedrine", "Emetine"],
-          "answer": 1,
-          "explanation": "Cinchona bark yields quinine (antimalarial) and quinidine (antiarrhythmic)."
-        },
-        {
-          "id": "pg-19",
-          "question": "Which test gives a cream or pale yellow precipitate when identifying alkaloids?",
-          "options": ["Mayer's test", "Fehling's test", "Molisch's test", "Biuret test"],
-          "answer": 0,
-          "explanation": "Mayer's reagent (potassium mercuric iodide) gives a creamy white precipitate with most alkaloids."
-        },
-        {
-          "id": "pg-20",
-          "question": "What is the biological source of Agar, used as a microbiological solidifying agent and laxative?",
-          "options": ["Gelidium amansii (red algae)", "Aloe barbadensis", "Pinus species", "Ricinus communis"],
-          "answer": 0,
-          "explanation": "Agar is a dried hydrophilic colloidal polysaccharide extracted from red algae such as Gelidium amansii."
-        }
-      ]
-    },
-    {
-      "id": "hap",
-      "name": "Human Anatomy & Physiology",
-      "code": "ER20-14T",
-      "questions": [
-        {
-          "id": "hap-01",
-          "question": "Which cellular organelle is known as the 'powerhouse of the cell' because it generates ATP?",
-          "options": ["Golgi apparatus", "Mitochondria", "Lysosome", "Ribosome"],
-          "answer": 1,
-          "explanation": "Mitochondria perform oxidative phosphorylation to synthesize the cell's main ATP energy supply."
-        },
-        {
-          "id": "hap-02",
-          "question": "How many bones make up the normal adult human skeleton?",
-          "options": ["186", "206", "226", "300"],
-          "answer": 1,
-          "explanation": "An adult human skeleton consists of 206 bones: 80 axial and 126 appendicular bones."
-        },
-        {
-          "id": "hap-03",
-          "question": "Which type of tissue lines body surfaces, cavities, and forms glands?",
-          "options": ["Connective tissue", "Epithelial tissue", "Nervous tissue", "Muscular tissue"],
-          "answer": 1,
-          "explanation": "Epithelial tissue provides covering, protection, absorption, and secretion throughout the body."
-        },
-        {
-          "id": "hap-04",
-          "question": "Which bone is the longest and strongest bone in the human body?",
-          "options": ["Humerus", "Tibia", "Femur", "Radius"],
-          "answer": 2,
-          "explanation": "The femur (thigh bone) is the longest, heaviest, and strongest bone in the body."
-        },
-        {
-          "id": "hap-05",
-          "question": "What is the average normal lifespan of a human red blood cell (erythrocyte)?",
-          "options": ["14 days", "45 days", "120 days", "365 days"],
-          "answer": 2,
-          "explanation": "Mature RBCs circulate for about 120 days before being broken down mainly in the spleen and liver."
-        },
-        {
-          "id": "hap-06",
-          "question": "Which blood group is commonly termed the 'universal donor' for red blood cell transfusion?",
-          "options": ["AB positive", "O negative", "A positive", "B negative"],
-          "answer": 1,
-          "explanation": "O negative RBCs lack A, B, and Rh(D) antigens on their surface, minimizing agglutination reactions."
-        },
-        {
-          "id": "hap-07",
-          "question": "Which natural pacemaker initiates the normal electrical impulse of the human heart?",
-          "options": ["AV node", "SA node", "Purkinje fibers", "Bundle of His"],
-          "answer": 1,
-          "explanation": "The sinoatrial (SA) node in the right atrium sets the normal heart rate (60–100 beats/min)."
-        },
-        {
-          "id": "hap-08",
-          "question": "What is the standard resting blood pressure of a healthy young adult?",
-          "options": ["80/50 mmHg", "120/80 mmHg", "150/95 mmHg", "180/110 mmHg"],
-          "answer": 1,
-          "explanation": "Normal adult arterial blood pressure is approximately 120 mmHg systolic over 80 mmHg diastolic."
-        },
-        {
-          "id": "hap-09",
-          "question": "Which valve separates the left atrium from the left ventricle?",
-          "options": ["Tricuspid valve", "Mitral (bicuspid) valve", "Pulmonary valve", "Aortic valve"],
-          "answer": 1,
-          "explanation": "The mitral (bicuspid) valve prevents backflow of oxygenated blood from the left ventricle to the left atrium."
-        },
-        {
-          "id": "hap-10",
-          "question": "What is the normal approximate tidal volume (TV) of a resting adult?",
-          "options": ["150 mL", "500 mL", "1,500 mL", "4,500 mL"],
-          "answer": 1,
-          "explanation": "Tidal volume—the air inhaled or exhaled in a normal quiet breath—is about 500 mL."
-        },
-        {
-          "id": "hap-11",
-          "question": "In which structure of the lungs does the primary exchange of O2 and CO2 occur?",
-          "options": ["Trachea", "Bronchi", "Alveoli", "Larynx"],
-          "answer": 2,
-          "explanation": "Thin-walled alveoli surrounded by capillaries form the respiratory membrane for gas diffusion."
-        },
-        {
-          "id": "hap-12",
-          "question": "Which cells in the gastric mucosa secrete hydrochloric acid (HCl) and intrinsic factor?",
-          "options": ["Chief cells", "Parietal (oxyntic) cells", "Goblet cells", "Beta cells"],
-          "answer": 1,
-          "explanation": "Parietal cells secrete HCl (for protein digestion) and intrinsic factor (for Vitamin B12 absorption)."
-        },
-        {
-          "id": "hap-13",
-          "question": "What is the functional structural unit of the human kidney?",
-          "options": ["Neuron", "Nephron", "Alveolus", "Hepatocyte"],
-          "answer": 1,
-          "explanation": "Each kidney contains roughly one million nephrons responsible for filtration, reabsorption, and secretion."
-        },
-        {
-          "id": "hap-14",
-          "question": "Which hormone secreted by the pancreas lowers blood glucose levels?",
-          "options": ["Glucagon", "Insulin", "Adrenaline", "Cortisol"],
-          "answer": 1,
-          "explanation": "Insulin from pancreatic beta cells promotes cellular uptake of glucose and glycogenesis in the liver."
-        },
-        {
-          "id": "hap-15",
-          "question": "Which part of the brain is mainly responsible for balance, posture, and coordination of voluntary movement?",
-          "options": ["Cerebrum", "Cerebellum", "Medulla oblongata", "Thalamus"],
-          "answer": 1,
-          "explanation": "The cerebellum fine-tunes muscular activity, equilibrium, and posture."
-        },
-        {
-          "id": "hap-16",
-          "question": "How many pairs of cranial nerves originate from the brain?",
-          "options": ["8 pairs", "12 pairs", "21 pairs", "31 pairs"],
-          "answer": 1,
-          "explanation": "Humans have 12 pairs of cranial nerves and 31 pairs of spinal nerves."
-        },
-        {
-          "id": "hap-17",
-          "question": "Which plasma protein is primarily responsible for maintaining blood oncotic (osmotic) pressure?",
-          "options": ["Fibrinogen", "Albumin", "Immunoglobulin", "Thrombin"],
-          "answer": 1,
-          "explanation": "Albumin accounts for ~60% of plasma proteins and keeps fluid within blood vessels."
-        },
-        {
-          "id": "hap-18",
-          "question": "Which pigment in the skin protects underlying tissues from ultraviolet (UV) radiation?",
-          "options": ["Hemoglobin", "Melanin", "Bilirubin", "Keratin"],
-          "answer": 1,
-          "explanation": "Melanin produced by melanocytes absorbs harmful UV rays and determines skin pigmentation."
-        },
-        {
-          "id": "hap-19",
-          "question": "Where does the majority of digested nutrient absorption take place?",
-          "options": ["Stomach", "Small intestine", "Large intestine", "Esophagus"],
-          "answer": 1,
-          "explanation": "Villi and microvilli give the small intestine a huge surface area for absorbing amino acids, sugars, and lipids."
-        },
-        {
-          "id": "hap-20",
-          "question": "What is the normal pH range of human arterial blood?",
-          "options": ["6.80–7.00", "7.35–7.45", "7.60–7.80", "8.00–8.20"],
-          "answer": 1,
-          "explanation": "Blood pH is tightly buffered within 7.35–7.45; values outside this range represent acidosis or alkalosis."
-        }
-      ]
-    },
-    {
-      "id": "social-pharmacy",
-      "name": "Social Pharmacy",
-      "code": "ER20-15T",
-      "questions": [
-        {
-          "id": "sp-01",
-          "question": "According to the WHO definition (1948), health is a state of complete physical, mental, and what well-being?",
-          "options": ["Financial", "Social", "Occupational", "Technological"],
-          "answer": 1,
-          "explanation": "WHO defines health as a state of complete physical, mental, and social well-being, not merely the absence of disease."
-        },
-        {
-          "id": "sp-02",
-          "question": "The number of deaths of infants under 1 year of age per 1,000 live births in a year is called?",
-          "options": ["Maternal Mortality Rate", "Infant Mortality Rate (IMR)", "Crude Death Rate", "Case Fatality Rate"],
-          "answer": 1,
-          "explanation": "Infant Mortality Rate (IMR) is one of the most sensitive indicators of a nation's overall healthcare quality."
-        },
-        {
-          "id": "sp-03",
-          "question": "Which vitamin deficiency causes scurvy, characterized by bleeding gums and delayed wound healing?",
-          "options": ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"],
-          "answer": 2,
-          "explanation": "Vitamin C (ascorbic acid) is required for collagen synthesis; its deficiency results in scurvy."
-        },
-        {
-          "id": "sp-04",
-          "question": "Night blindness (nyctalopia) and xerophthalmia are early signs of deficiency of which vitamin?",
-          "options": ["Vitamin A", "Vitamin B12", "Vitamin E", "Vitamin K"],
-          "answer": 0,
-          "explanation": "Vitamin A (retinol) forms rhodopsin in the retina and keeps epithelial surfaces healthy."
-        },
-        {
-          "id": "sp-05",
-          "question": "Which protein-energy malnutrition condition in children is marked by severe edema and a 'moon face'?",
-          "options": ["Marasmus", "Kwashiorkor", "Rickets", "Beriberi"],
-          "answer": 1,
-          "explanation": "Kwashiorkor results from severe protein deficiency with adequate or low calories, causing fluid retention (edema)."
-        },
-        {
-          "id": "sp-06",
-          "question": "What does the 'E' stand for in the Epidemiological Triad (Agent, Host, Environment)?",
-          "options": ["Education", "Environment", "Exercise", "Economics"],
-          "answer": 1,
-          "explanation": "Disease occurrence results from the interaction of Agent, Host, and Environment."
-        },
-        {
-          "id": "sp-07",
-          "question": "Which level of disease prevention includes vaccination and health education before disease onset?",
-          "options": ["Primary prevention", "Secondary prevention", "Tertiary prevention", "Palliative care"],
-          "answer": 0,
-          "explanation": "Primary prevention acts prior to disease development via immunization, hygiene, and lifestyle promotion."
-        },
-        {
-          "id": "sp-08",
-          "question": "DOTS (Directly Observed Treatment, Short-course) is the strategy used under which national programme?",
-          "options": ["National AIDS Control Programme", "National TB Elimination Programme (NTEP)", "Pulse Polio Programme", "National Malaria Control"],
-          "answer": 1,
-          "explanation": "DOTS ensures supervised adherence to multidrug antitubercular therapy under India's TB elimination programme."
-        },
-        {
-          "id": "sp-09",
-          "question": "Which vaccine is administered at birth to protect infants against severe forms of tuberculosis?",
-          "options": ["MMR", "BCG", "DPT", "Typhoid"],
-          "answer": 1,
-          "explanation": "Bacillus Calmette-Guérin (BCG) is given intradermally at birth or as early as possible."
-        },
-        {
-          "id": "sp-10",
-          "question": "Malaria is transmitted to humans through the bite of which infected vector?",
-          "options": ["Female Aedes mosquito", "Female Anopheles mosquito", "Culex mosquito", "Sandfly"],
-          "answer": 1,
-          "explanation": "Plasmodium parasites causing malaria are transmitted by the female Anopheles mosquito."
-        },
-        {
-          "id": "sp-11",
-          "question": "Which mosquito acts as the primary vector for dengue fever and chikungunya?",
-          "options": ["Aedes aegypti", "Anopheles stephensi", "Housefly", "Tsetse fly"],
-          "answer": 0,
-          "explanation": "Aedes aegypti breeds in clean stagnant water and bites mainly during daytime hours."
-        },
-        {
-          "id": "sp-12",
-          "question": "What is the most effective immediate treatment for preventing dehydration in acute watery diarrhea?",
-          "options": ["High-dose antibiotics", "Oral Rehydration Salts (ORS)", "Cough syrup", "Sedatives"],
-          "answer": 1,
-          "explanation": "WHO-recommended low-osmolarity ORS replaces essential water, sodium, potassium, and glucose lost in diarrhea."
-        },
-        {
-          "id": "sp-13",
-          "question": "Which mineral deficiency leads to endemic goitre and impaired thyroid hormone synthesis?",
-          "options": ["Iron", "Calcium", "Iodine", "Zinc"],
-          "answer": 2,
-          "explanation": "Iodine is required to synthesize thyroxine (T4) and triiodothyronine (T3); iodized salt prevents goitre."
-        },
-        {
-          "id": "sp-14",
-          "question": "When a disease occurs constantly in a specific geographic region at a predictable rate, it is called?",
-          "options": ["Epidemic", "Endemic", "Pandemic", "Sporadic"],
-          "answer": 1,
-          "explanation": "Endemic denotes persistent presence of a disease within a given population or area."
-        },
-        {
-          "id": "sp-15",
-          "question": "Which test is widely used to screen for typhoid fever in community diagnostics?",
-          "options": ["Widal test", "Mantoux test", "ELISA for HIV", "Pap smear"],
-          "answer": 0,
-          "explanation": "The Widal test detects agglutinating antibodies against Salmonella typhi O and H antigens."
-        },
-        {
-          "id": "sp-16",
-          "question": "Which cold-chain temperature range is recommended for storing most routine UIP vaccines?",
-          "options": ["-20°C to -10°C", "+2°C to +8°C", "+15°C to +25°C", "+30°C to +37°C"],
-          "answer": 1,
-          "explanation": "Most vaccines (DPT, TT, HepB, BCG) must be stored between +2°C and +8°C to preserve potency."
-        },
-        {
-          "id": "sp-17",
-          "question": "Deficiency of Vitamin D in growing children leads to which bone disorder?",
-          "options": ["Pellagra", "Rickets", "Scurvy", "Anemia"],
-          "answer": 1,
-          "explanation": "Vitamin D aids calcium absorption; deficiency causes soft, deformed bones known as rickets."
-        },
-        {
-          "id": "sp-18",
-          "question": "Which concept describes the study of distribution and determinants of health-related states in populations?",
-          "options": ["Pharmacokinetics", "Epidemiology", "Histology", "Botany"],
-          "answer": 1,
-          "explanation": "Epidemiology examines who gets diseases, where, when, and why, guiding public health prevention."
-        },
-        {
-          "id": "sp-19",
-          "question": "The Mantoux (tuberculin skin) test is used to screen for exposure to which organism?",
-          "options": ["Vibrio cholerae", "Mycobacterium tuberculosis", "Plasmodium vivax", "Corynebacterium diphtheriae"],
-          "answer": 1,
-          "explanation": "A delayed-type hypersensitivity induration measured 48–72 hours after PPD injection suggests TB exposure."
-        },
-        {
-          "id": "sp-20",
-          "question": "Which public health practice describes proper disposal of expired medicines and infectious sharps?",
-          "options": ["Biomedical waste management", "Food fortification", "Genetic counseling", "Cold chain"],
-          "answer": 0,
-          "explanation": "Segregating and treating healthcare waste safely prevents infection, needle-stick injury, and environmental harm."
-        }
-      ]
-    }
-  ]
+    ]
 }

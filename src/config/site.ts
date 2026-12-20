@@ -8,7 +8,7 @@
  */
 export const SITE = {
   /** Brand name shown in the header, page titles, footer, RSS, and SEO */
-  name: 'dpharm.blog',
+  name: 'Dpharm.blog',
 
   /** Short subtitle used in the RSS feed and footer */
   tagline: 'D.Pharm 1st Year Study Notes',
@@ -20,10 +20,10 @@ export const SITE = {
   curriculum: 'PCI ER-2020',
 
   /** Fallback domain if SITE_URL / APP_URL environment variable is not set */
-  defaultUrl: 'https://pharmanotes.app',
+  defaultUrl: 'https://dpharm.blog',
 
   /** Contact email shown on Contact Us, Privacy Policy, DMCA, and Disclaimer */
-  contactEmail: 'contact@pharmanotes.app',
+  contactEmail: 'contact@dpharm.blog',
 
   /** Date shown at the top of Privacy Policy, DMCA, and Disclaimer */
   policyLastUpdated: 'December 2026',
@@ -32,7 +32,7 @@ export const SITE = {
   logoUrl: '',
 
   /** Optional alt text when logoUrl is set */
-  logoAlt: 'PharmaNotes',
+  logoAlt: 'Dpharm.blog',
 
   /** Favicon path inside /public */
   faviconUrl: '/favicon.svg',
@@ -42,16 +42,16 @@ export const SITE = {
     'Structured D.Pharm 1st Year revision notes across all 5 PCI ER-2020 subjects.',
 
   /** Homepage <title> and hero heading */
-  homeTitle: 'PharmaNotes — D.Pharm 1st Year Notes & Study Guides',
+  homeTitle: 'Dpharm.blog — D.Pharm 1st Year Notes & Study Guides',
   homeHeadline: 'D.Pharm 1st Year Notes & Chapter Study Guides',
   homeDescription:
     'Read concise D.Pharm 1st Year Markdown notes across Pharmaceutics, Chemistry, Pharmacognosy, Anatomy, and Social Pharmacy.',
 
   /** Footer text (left side) */
-  footerText: 'PharmaNotes — D.Pharm 1st Year Study Notes (PCI ER-2020)',
+  footerText: 'Dpharm.blog — D.Pharm 1st Year Study Notes (PCI ER-2020)',
 
   /** RSS feed metadata */
-  rssTitle: 'PharmaNotes — D.Pharm 1st Year Study Notes',
+  rssTitle: 'Dpharm.blog — D.Pharm 1st Year Study Notes',
   rssDescription:
     'Structured PCI ER-2020 Markdown revision notes across all 5 D.Pharm 1st Year subjects.',
 
@@ -67,3 +67,5 @@ export const SITE = {
   gaMeasurementId: '',
   adsenseClientId: '',
 } as const;
+
+
